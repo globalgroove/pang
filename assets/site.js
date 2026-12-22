@@ -221,6 +221,6 @@ const SITE = {
   /*             for the rest a web address. "" = shown, not linked         */
   /*   note    : optional short line under the details                      */
   contact: [
-    { channel: "Email",   value: "name@example.com", link: "name@example.com", note: "" }   // placeholder: replace with the pang address
+    { channel: "Email",   value: "pang@email.com", link: "pang@email.com", note: "" }
   ]
 };
