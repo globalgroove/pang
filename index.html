@@ -139,6 +139,8 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
 .list .row:hover,.list .row:focus-visible{opacity:1;outline:none}
 .disco .row .yr:empty::before{content:"\00a0"}   /* keeps the row height when the year is not repeated */
 @media (max-width:760px){.disco .row .yr:empty{display:none}}
+.cv .vl{display:block}
+.cv .vd{opacity:.5}
 .full{display:inline-block;margin:0 0 1.6em;opacity:.55}
 /* one title */
 .entry{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 24px}
@@ -188,6 +190,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
   .row>span+span{opacity:.5}
   .row .l2{display:inline;opacity:1}
   .row .l2::before{content:", "}
+  .cv .vl{display:none}
   .row .opt,.row .opt2{display:none}
   .list:hover .row{opacity:1}
   .entry{grid-template-columns:minmax(0,1fr)}
@@ -344,13 +347,51 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
       },
       cv: function(){
         if (C.cvLink) { var f = link('Full page', C.cvLink); f.className = 'full'; body.appendChild(f); }
+        var MON = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
+        function first(v){ return Array.isArray(v) ? (v[0] || '') : (v || ''); }
+        function second(v){ return Array.isArray(v) ? (v[1] || '') : ''; }
+        function when(r){   // a sortable number from [year, month]: "2021–22" counts from its first year
+          var y = parseInt(first(r[0]), 10) || 0, m = MON[(second(r[0]) || '').slice(0, 3).toLowerCase()] || 13;   // no month: after the dated ones of that year
+          return y * 100 + m;
+        }
         (S.cv || []).forEach(function(sec){
           body.appendChild(el('p', 'grp-hd', sec.heading));
+          // one row per piece: lines with the same title are merged, their venues listed in the venue column
+          var groups = [], byTitle = {};
+          (sec.rows || []).forEach(function(r, i){
+            var key = first(r[1]).toLowerCase().replace(/\s*\/.*$/, '');      // "Lago Libidinal / Scale Travels" joins "Lago Libidinal"
+            if (!byTitle[key]) { byTitle[key] = { rows: [] }; groups.push(byTitle[key]); }
+            byTitle[key].rows.push({ r: r, i: i });
+          });
           var w = el('div', 'list cv');
-          (sec.rows || []).forEach(function(r){
-            w.appendChild(rowEl([
-              { v: r[0], cls: 'dim' }, { v: r[1], cls: 'c12' }, { v: r[2], cls: 'c12 opt' }, { v: r[3], cls: 'c12 opt2' }
-            ]));
+          groups.forEach(function(g){
+            var rows = g.rows, one = rows.length === 1, r0 = rows[0].r;
+            // the main role: the one most of its presentations share
+            var count = {}; rows.forEach(function(x){ var k = first(x.r[3]); count[k] = (count[k] || 0) + 1; });
+            var main = rows.slice().sort(function(a, b){ return count[first(b.r[3])] - count[first(a.r[3])] || a.i - b.i; })[0].r;
+            // years: one, or a span
+            var ys = []; rows.forEach(function(x){ first(x.r[0]).split(/[–-]/).forEach(function(y){ y = parseInt(y.length === 2 ? '20' + y : y, 10); if (y) ys.push(y); }); });
+            var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys);
+            var year = one ? r0[0] : (lo === hi ? String(lo) : lo + '–' + String(hi).slice(2));
+            // venues: the premiere first, then the rest in date order; a different role gets a small note
+            var vs = rows.slice().sort(function(a, b){
+              var pa = /(^|, )premiere/i.test(second(a.r[2])) ? 0 : 1, pb = /(^|, )premiere/i.test(second(b.r[2])) ? 0 : 1;
+              return pa - pb || when(a.r) - when(b.r) || b.i - a.i;
+            });
+            var venue = el('span', 'c12 opt');
+            vs.forEach(function(x){
+              var line = el('span', 'vl'), v = x.r[2], extra = [];
+              line.appendChild(document.createTextNode(first(v)));
+              if (second(v)) extra.push(second(v));
+              if (!one && first(x.r[3]) !== first(main[3])) { extra.push(first(x.r[3]).toLowerCase()); if (second(x.r[3]) && second(x.r[3]).length <= 20) extra.push(second(x.r[3]).toLowerCase()); }
+              if (extra.length) line.appendChild(el('span', 'vd', ', ' + extra.join(', ')));
+              venue.appendChild(line);
+            });
+            var row = rowEl([
+              { v: year, cls: 'dim' }, { v: r0[1], cls: 'c12' }, { v: '', cls: 'c12 opt' }, { v: main[3], cls: 'c12 opt2' }
+            ]);
+            row.replaceChild(venue, row.children[2]);
+            w.appendChild(row);
           });
           body.appendChild(w);
         });
