@@ -38,8 +38,10 @@ const SITE = {
   /* The table lists them in this order (first here = top row).            */
   /*   title, artist, role, year : shown in the table                      */
   /*   all of them, plus format and premiere : the sheet under the image   */
-  /*   link    : the project page, relative to the site root               */
-  /*             (copy work/_template/ to make a new page)                 */
+  /*   id      : a short name; with it the project opens in full in the    */
+  /*             middle of the sheet (credits, presentations, text, images) */
+  /*   credits, presentations, text, images : the full view (optional)    */
+  /*   link    : an outside page instead, if ever needed ("" = none)       */
   /*   image   : preview image on the Work page, relative to the site root */
   /*   keywords: extra words for the search only (not shown)               */
   /* A project without a page yet: leave link "" (listed, not clickable).  */
@@ -47,14 +49,55 @@ const SITE = {
     {
       title: "Agora baixou o sol", artist: "Luísa Saraiva", role: "Sound direction", format: "Dance", year: "2026",
       premiere: "Radial System, Berlin (DE)",
-      link: "work/agora-baixou-o-sol/index.html",
+      link: "",
+      id: "agora-baixou-o-sol",          // opens in the middle of the sheet; also the address: index.html#agora-baixou-o-sol
+      credits: [
+        ["Choreography and performance", "Luísa Saraiva"],
+        ["Lighting design", "Letícia Scrkycky"],
+        ["Instrument", "Inês Tartaruga Água"],
+        ["Costume design", "Isabelle Lange"],
+        ["Dramaturgical support", "Bibi Dória"],
+        ["Production", ["Bactéria Associação Cultural", "parasites projects"]],
+        ["Co-production", ["DDD – Festival Dias da Dança", "PACT Zollverein"]],
+        ["Duration", "60 min"]
+      ],
+      presentations: [
+        ["May 2026", "Radial System, Berlin (DE), premiere"],
+        ["Apr 2026", "Festival DDD, Porto (PT), pre-premiere"],
+        ["Oct 2026", "Teatro do Bairro Alto, Lisboa (PT)"]
+      ],
+      text: [
+        "A solo by Luísa Saraiva. The title comes from a traditional song from the northwest of Portugal, sung at the end of the working day. The piece works with loss, time and ageing, and with dance as a means of belonging, resistance and pleasure.",
+        "Sound direction covers the composition, a multichannel soundscape built from original music and field recordings, and its implementation in each venue.",
+        "Copper props on stage act as resonating bodies, driven by the sound system. Three dubplates were composed, mixed and mastered for the piece and enter the stage as objects.",
+        "The sound is performed live. Material is triggered and moved through the speaker system in response to the performer's movement, so the position and density of the sound follow the choreography as it unfolds."
+      ],
+      images: [],                        // e.g. ["work/agora-baixou-o-sol/imgs/01.jpg", "..."]: the first is the main one
       image: "work/agora-baixou-o-sol/imgs/cover.jpg",
       keywords: "agora solo ddd radial teatro bairro alto"
     },
     {
       title: "RedSkyFalls", artist: "Alexandre Estrela", role: "AV implementation", format: "Installation", year: "2026",
       premiere: "Portugal Pavilion, Venice Biennale",
-      link: "work/redskyfalls/index.html",
+      link: "",
+      id: "redskyfalls",
+      credits: [
+        ["Artist", "Alexandre Estrela"],
+        ["Curators", "Ana Baliza, Ricardo Nicolau"],
+        ["Commissioner", ["Américo Rodrigues", "Direção-Geral das Artes (DGARTES)"]],
+        ["Exhibition", ["61st International Art Exhibition", "La Biennale di Venezia"]],
+        ["Venue", ["Portugal Pavilion, Fondaco Marcello", "Venice (IT)"]],
+        ["Support", "Fundação EDP"]
+      ],
+      presentations: [
+        ["Apr–May 2026", "Installation"],
+        ["9 May–22 Nov 2026", "Exhibition"]
+      ],
+      text: [
+        "RedSkyFalls is Alexandre Estrela's installation for the Portugal Pavilion at the 61st Venice Biennale. It works as a cybernetic system that reacts in real time, through sound and image, to seismic activity around the planet.",
+        "Implementation of the multichannel AV systems in the pavilion, during the installation period from April to May 2026."
+      ],
+      images: [],
       image: "work/redskyfalls/imgs/cover.jpg",
       keywords: "red sky falls venice biennale portugal pavilion fondaco marcello"
     },

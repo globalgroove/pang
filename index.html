@@ -28,7 +28,6 @@ const PAGE = {
 
   /* ---- FIRST COLUMN ----------------------------------------------------- */
   line: "Soft focus",
-  mark: "id/blob.png",           // the small drawing after the first line. "" = none
 
   /* ---- INTRODUCTION: one or two short paragraphs ----------------------- */
   intro: [
@@ -52,8 +51,8 @@ const PAGE = {
   /* title: work and author (in ink); detail: role and place (grey, underneath) */
   recentHeading: "Recent",
   recent: [
-    { title: "Agora baixou o sol, Luísa Saraiva", detail: "Sound direction, Radial System, Berlin", link: "work/agora-baixou-o-sol/index.html", linkText: "Project page" },
-    { title: "RedSkyFalls, Alexandre Estrela", detail: "AV implementation, Portugal Pavilion, 61st Venice Biennale", link: "work/redskyfalls/index.html", linkText: "Project page" }
+    { title: "Agora baixou o sol, Luísa Saraiva", detail: "Sound direction, Radial System, Berlin", link: "#agora-baixou-o-sol", linkText: "Project" },
+    { title: "RedSkyFalls, Alexandre Estrela", detail: "AV implementation, Portugal Pavilion, 61st Venice Biennale", link: "#redskyfalls", linkText: "Project" }
   ],
 
   /* ---- PLACE (fifth column, above the lists) ---------------------------- */
@@ -68,6 +67,8 @@ const PAGE = {
   labels: { title: "Title", artist: "Artist", client: "Client", brand: "End client", role: "Role",
             format: "Format", label: "Label", year: "Year", premiere: "Premiere" },
   pageLink: "Project page",
+  creditsHeading: "Credits",
+  presentationsHeading: "Presentations",
   discogsLink: "Discogs",
 
   /* ---- BOTTOM ----------------------------------------------------------- */
@@ -79,9 +80,6 @@ const PAGE = {
 <title>pang</title>
 <link rel="icon" type="image/png" href="id/favicon.png">
 <link rel="apple-touch-icon" href="id/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/base.css">
 <script src="assets/site.js"></script>
 <style>
@@ -97,10 +95,6 @@ body.sheet::before{content:none;display:none}   /* no black bar on the sheet */
 .info a{text-decoration:none}
 .info a:hover,.info a:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;outline:none}
 .info button{background:none;border:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;text-align:left}
-/* numbers (years, months) in Geist Mono, the face of the project sheets */
-.num{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-weight:400;font-size:.95em;letter-spacing:0}
-/* the studio mark after the first line */
-.mark{display:inline-block;height:1.15em;width:auto;margin-left:.6em;vertical-align:-.25em}
 .g8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 24px}
 .dim{opacity:.5}
 
@@ -156,7 +150,21 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
 .entry dl{grid-column:1 / span 3;display:grid;grid-template-columns:max-content 1fr;gap:0 24px;margin:0}
 .entry dt{opacity:.5}
 .entry dd{margin:0}
-.entry .links{grid-column:1 / span 3;margin-top:1.4em;display:flex;gap:16px}
+.entry .links{grid-column:1 / -1;margin-top:1.4em;display:flex;gap:16px}
+.entry{align-items:start}
+.entry dl{align-content:start}
+.entry dl.basics{grid-column:1 / span 3}
+.entry .side-col{grid-column:1 / span 3;margin-top:1.6em}
+.entry .side-col dl{grid-column:auto;display:grid;grid-template-columns:max-content 1fr;gap:0 24px}
+.entry .side-col dd{white-space:nowrap}
+.entry dl.basics,.entry .side-col dl{grid-template-columns:17em minmax(0,1fr)}
+.entry dt{white-space:nowrap}   /* one label width: every value starts at the same point */
+.entry .pres{margin-top:1.6em}
+.entry .etext{grid-column:4 / span 3;grid-row:1 / span 2;max-width:62ch}
+.entry .etext p+p{margin-top:calc(var(--info-size) * var(--info-lh))}
+.entry .thumbs{grid-column:3 / -1;margin-top:1.6em;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.entry .thumbs button{padding:0;aspect-ratio:1/1;overflow:hidden}
+.entry .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ---- bottom: fixed at the foot ---- */
 .bottom{flex:none;padding-top:28px}
@@ -177,6 +185,9 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
   .c-mail{grid-column:3 / span 2;margin-top:2.4em}
   .d-body{grid-column:2 / -1}
   .row,.entry{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .entry dl.basics,.entry .side-col,.entry .etext,.entry .thumbs{grid-column:1 / -1;grid-row:auto;margin-top:1.6em}
+  .entry .side-col dd{white-space:normal}
+  .entry dl.basics{margin-top:0}
   .row .c12{grid-column:auto}
   .row .opt{display:none}
   .wall{column-count:4}
@@ -203,8 +214,12 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
   .row .opt,.row .opt2{display:none}
   .list:hover .row{opacity:1}
   .entry{grid-template-columns:minmax(0,1fr)}
+  .entry .side-col dl{grid-template-columns:minmax(0,1fr)}
+  .entry .side-col dd{white-space:normal}
+  .entry .side-col dt{margin-top:.5em}
   .bottom{padding-top:24px}
   .wall{column-count:2;column-gap:16px}
+  .info .entry dl.basics{grid-template-columns:6em minmax(0,1fr)}
 }
 </style>
 </head>
@@ -259,7 +274,6 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
 
     // ---- top ----
     $('line').textContent = C.line || '';
-    if (C.mark) { var mk = new Image(); mk.className = 'mark'; mk.alt = ''; mk.onerror = function(){ mk.remove(); }; mk.src = root + C.mark; $('line').appendChild(mk); }
     (C.intro || []).forEach(function(t){ var p = el('p'); p.innerHTML = t; $('intro').appendChild(p); });
     $('svc-hd').textContent = C.servicesHeading || '';
     (C.services || []).forEach(function(s){ $('svc').appendChild(el('li', null, s)); });
@@ -317,7 +331,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
     }
     // every title on the site, as one kind of item
     var items = [];
-    (S.projects || []).forEach(function(p){ items.push({ kind:'project', title:p.title, artist:p.artist, role:p.role, format:p.format, year:p.year, premiere:p.premiere, link:p.link, img:p.image }); });
+    (S.projects || []).forEach(function(p){ items.push({ kind:'project', id:p.id, title:p.title, artist:p.artist, role:p.role, format:p.format, year:p.year, premiere:p.premiere, link:p.link, img:(p.images || [])[0] || p.image, credits:p.credits, presentations:p.presentations, text:p.text, images:p.images }); });
     (S.commercial || []).forEach(function(p){ items.push({ kind:'commercial', title:p.title, client:p.client, brand:p.brand, role:p.role, format:p.format, year:p.year, link:p.link, img:p.image }); });
     (S.releases || []).forEach(function(r){ items.push({ kind:'release', title:r.title, artist:r.artist, role:r.role, format:r.format, label:r.label, year:r.year, img:r.cover, discogs:r.discogs || S.discogs }); });
 
@@ -328,8 +342,8 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
           { v: it.title, cls: 'c12' },
           { v: it.brand ? [it.client, 'for ' + it.brand] : (it.artist || it.client), cls: 'c12' },
           { v: it.role, cls: 'c12 opt' },
-          { v: it.year, cls: 'dim num' }
-        ], it, it.link));
+          { v: it.year, cls: 'dim' }
+        ], it, it.id ? '' : it.link));
       });
       return w;
     }
@@ -349,7 +363,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
           .forEach(function(x){
             var it = x.it, y = it.year === last ? '' : it.year; last = it.year;
             w.appendChild(rowEl([
-              { v: y, cls: 'dim yr num' }, { v: it.artist, cls: 'c12' }, { v: it.title, cls: 'c12' },
+              { v: y, cls: 'dim yr' }, { v: it.artist, cls: 'c12' }, { v: it.title, cls: 'c12' },
               { v: it.role, cls: 'dim opt' }, { v: it.format, cls: 'dim opt' }
             ], it));
           });
@@ -398,7 +412,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
               venue.appendChild(line);
             });
             var row = rowEl([
-              { v: year, cls: 'dim num' }, { v: r0[1], cls: 'c12' }, { v: '', cls: 'c12 opt' }, { v: main[3], cls: 'c12 opt2' }
+              { v: year, cls: 'dim' }, { v: r0[1], cls: 'c12' }, { v: '', cls: 'c12 opt' }, { v: main[3], cls: 'c12 opt2' }
             ]);
             row.replaceChild(venue, row.children[2]);
             w.appendChild(row);
@@ -407,12 +421,34 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
         });
       },
       entry: function(it){
-        var e = el('div', 'entry'), dl = el('dl');
+        var e = el('div', 'entry'), dl = el('dl', 'basics');
         ['title', 'artist', 'client', 'brand', 'role', 'format', 'label', 'year', 'premiere'].forEach(function(k){
           if (!it[k]) return;
-          dl.appendChild(el('dt', null, L[k])); dl.appendChild(el('dd', k === 'year' ? 'num' : null, it[k]));
+          dl.appendChild(el('dt', null, L[k])); dl.appendChild(el('dd', null, it[k]));
         });
         e.appendChild(dl);
+        // the full view of a project: credits and presentations, then the text
+        function lines(cls, head, list){
+          if (!(list || []).length) return null;
+          var box = el('div', cls); box.appendChild(el('p', 'grp-hd', head));
+          var d = el('dl');
+          list.forEach(function(r){ d.appendChild(el('dt', null, r[0])); var dd = el('dd'); dd.innerHTML = Array.isArray(r[1]) ? r[1].join('<br>') : r[1]; d.appendChild(dd); });
+          box.appendChild(d); return box;
+        }
+        var side = el('div', 'side-col');
+        var cr = lines('credits', C.creditsHeading || 'Credits', it.credits); if (cr) side.appendChild(cr);
+        var pr = lines('pres', C.presentationsHeading || 'Presentations', it.presentations); if (pr) side.appendChild(pr);
+        if (side.children.length) e.appendChild(side);
+        if ((it.text || []).length) {
+          var tx = el('div', 'etext');
+          it.text.forEach(function(t){ var p = el('p'); p.innerHTML = t; tx.appendChild(p); });
+          e.appendChild(tx);
+        }
+        if ((it.images || []).length > 1) {
+          var g = el('div', 'thumbs');
+          it.images.forEach(function(src){ var b = el('button'); b.type = 'button'; var im = new Image(); im.src = root + src; im.alt = ''; b.appendChild(im); b.addEventListener('click', function(){ setPic(root + src); }); g.appendChild(b); });
+          e.appendChild(g);
+        }
         var ls = el('p', 'links');
         if (it.link) ls.appendChild(link(C.pageLink + ' →', it.link));
         if (it.discogs) ls.appendChild(link(C.discogsLink + ' ↗', it.discogs));
@@ -438,7 +474,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
       body.textContent = ''; setPic(''); disp.scrollTop = 0;
       views[k](it);
       disp.hidden = false; current = k === 'entry' ? it : k; mark(k, it);
-      try { history.replaceState(null, '', k === 'entry' ? location.pathname : '#' + k); } catch (e) {}
+      try { history.replaceState(null, '', k === 'entry' ? location.pathname + (it && it.id ? '#' + it.id : '') : '#' + k); } catch (e) {}
       if (narrow.matches) disp.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function close(){
@@ -459,8 +495,11 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
       });
 
     // arriving with #work, #discography or #cv (e.g. back from a project page): open that list
-    var h = location.hash.slice(1);
-    if (views[h] && h !== 'entry') open(h);
+    function fromHash(){
+      var h = location.hash.slice(1), hit = items.filter(function(i){ return i.id && i.id === h; })[0];
+      if (hit) open('entry', hit); else if (views[h] && h !== 'entry') open(h);
+    }
+    fromHash(); window.addEventListener('hashchange', fromHash);
   } catch (e) {
     console.error(e);
     document.body.insertAdjacentHTML('afterbegin', '<p style="padding:12px;font:14px monospace">Content error: check the quotation marks and commas in the content block at the top of the file, or in assets/site.js.</p>');
