@@ -27,6 +27,7 @@
     menu.id = 'site-menu';
     head.appendChild(title); head.appendChild(btn);
     nav.appendChild(head); nav.appendChild(menu);
+    if (!(S.menu || []).length) nav.classList.add('no-menu');   // no sections: the bar shows the title alone
 
     function link(l){
       var a = el('a', null, l[0]), hash = l[1].charAt(0) === '#';

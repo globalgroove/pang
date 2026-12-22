@@ -173,3 +173,6 @@ a.tab-side:hover,a.tab-side:focus-visible{background:var(--accent);color:var(--t
   .close{top:calc(16px + env(safe-area-inset-top,0px));background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px #5b5c5b;z-index:9}
   .close:hover,.close:focus-visible{background:var(--paper);color:var(--ink)}
 }
+
+/* no sections in SITE.menu: the bar shows the title alone */
+.site.no-menu .site-btn,.site.no-menu .site-menu{display:none}
