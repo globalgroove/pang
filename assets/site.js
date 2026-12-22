@@ -181,14 +181,14 @@ const SITE = {
         ["2024", ["Bocarra", "Luísa Saraiva"], ["La Manufacture CDCN", "Bordeaux (FR)"], ["Sound direction", "OST, sound design, spatial-audio implementation"]],
         [["2024", "Jul"], ["Bocarra", "Luísa Saraiva"], ["Teatro Rosalía de Castro", "A Coruña (ES)"], ["Research", "Residency"]],
         [["2024", "Apr"], ["Bocarra", "Luísa Saraiva"], ["Festival DDD", "Porto (PT)"], ["Sound direction", "OST, sound design, spatial-audio implementation"]],
-        ["2022", ["Tirana", "Luísa Saraiva"], ["Museu como Performance", "Fundação de Serralves, Porto (PT)"], ["Sound dramaturgy", "Consultant"]],
+        ["2022", ["Tirana", "Luísa Saraiva"], ["Museu como Performance", "Serralves, Porto (PT)"], ["Sound dramaturgy", "Consultant"]],
         ["2022", ["Lago Libidinal", "Jonathan Saldanha"], ["CCB", "Lisboa (PT)"], ["Sound design & software development", "Dramaturgy, software development"]],
         ["2022", ["Lago Libidinal", "Jonathan Saldanha"], ["Rivoli, TMP", "Porto (PT)"], ["Sound design & software development", "Dramaturgy, software development"]],
-        [["2021–22", "Aug–May"], ["Lago Libidinal / Scale Travels", "Jonathan Saldanha"], ["Index Festival", "Scale Travels collaboration programme, INL & gnration, Braga (PT)"], ["Sound design & software development", "Software development, 3D modelling and video creation"]],
+        [["2021–22", "Aug–May"], ["Lago Libidinal / Scale Travels", "Jonathan Saldanha"], ["Index Festival", "Scale Travels, INL & gnration, Braga (PT)"], ["Sound design & software development", "Software development, 3D modelling and video creation"]],
         ["2021–22", ["Lago Libidinal", "Jonathan Saldanha"], ["SOOPA", "Porto (PT)"], ["Research", "Dramaturgy, software development"]],
         ["2021", ["Lithium Faust", "Jonathan Saldanha"], ["TMP", "Porto (PT)"], ["Sound design", "Multichannel sound design for a stage piece"]],
         ["2021", ["Uber Alles", "Carlos Mesquita"], ["BoCA Biennial", "MAAT, Lisboa (PT)"], ["Sound design", "OST"]],
-        ["2020", ["Mercúrio Vermelho", "Jonathan Saldanha"], ["TMP", "Porto (PT)"], ["Sound design", "Script transcription, artificial voice-over modelling, mixing on location"]]
+        ["2020", ["Mercúrio Vermelho", "Jonathan Saldanha"], ["TMP", "Porto (PT)"], ["Sound design", "Script transcription, artificial voice-over modelling"]]
       ]
     },
     {
