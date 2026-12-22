@@ -111,7 +111,8 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
 .recent{margin-top:2.2em}
 .recent li+li{margin-top:.9em}
 .recent .det{display:block;opacity:.55}
-.recent .more{display:block;margin-top:.35em;opacity:.55}
+.recent .more{display:inline-block;margin-top:.45em;opacity:.55;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}   /* a link, not a third line of details */
+.recent .more:hover{opacity:1}
 .grp+.grp{margin-top:.9em}
 .views button{position:relative;display:block}
 .views button:hover,.views button:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;outline:none}
@@ -254,7 +255,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
       C.recent.forEach(function(r){
         var li = el('li', null, r.title || r.text || '');
         if (r.detail) li.appendChild(el('span', 'det', r.detail));
-        if (r.link) { var m = link(r.linkText || 'More', r.link); m.className = 'more'; li.appendChild(m); }
+        if (r.link) { var m = link((r.linkText || 'More') + ' →', r.link); m.className = 'more'; li.appendChild(m); }
         $('recent').appendChild(li);
       });
     } else $('recent-box').remove();
