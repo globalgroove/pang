@@ -3,7 +3,7 @@
    Type: Geist for names and titles, Geist Mono for numbers (years, catalogue numbers, durations, formats).
    --list-size sets the text size of every list and preview in one place. */
 :root{
-  --list-size:11px;
+  --list-size:12px;
   --list-sans:"Geist","Helvetica Neue",Arial,sans-serif;
   --list-mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
   --row-line:#c3c4c1;                    /* faint line between rows, on the silver */
@@ -12,11 +12,11 @@
   --panel-rule:#3b3c3b;
 }
 
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 22px;align-items:start}   /* the same on every list page; the menu lines up with the right column */
+.cols{display:grid;grid-template-columns:var(--panel-w) minmax(0,1fr);gap:0 var(--col-gap);align-items:start}   /* the same on every list page; the menu lines up with the right column */
 
 /* list: one faint line under each row; the row under the pointer turns ink */
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-td{padding:7px 8px;text-align:left;vertical-align:baseline;border-bottom:1px solid var(--row-line);font:400 var(--list-size)/1.35 var(--list-sans);letter-spacing:.01em}
+td{padding:12px 10px;text-align:left;vertical-align:baseline;border-bottom:1px solid var(--row-line);font:400 var(--list-size)/1.35 var(--list-sans);letter-spacing:.01em}
 td.yr,td.cat,td.m{font-family:var(--list-mono);white-space:nowrap}
 td.yr{width:4.5em}
 td.type{width:1%;white-space:nowrap}
@@ -24,14 +24,15 @@ td.t{font-weight:500}
 td.t a{text-decoration:none}
 td.t a::after{content:"";position:absolute;inset:0}
 /* column headings: small spaced capitals with one thin line underneath */
-thead th{padding:0 8px 6px;text-align:left;font:500 calc(var(--list-size) - 2px) var(--list-sans);letter-spacing:.16em;text-transform:uppercase;opacity:.7;border-bottom:1px solid var(--rule)}
-thead + tbody tr:first-child td{padding-top:9px}
+thead th{padding:0 10px 8px;text-align:left;font:500 calc(var(--list-size) - 2px) var(--list-sans);letter-spacing:.16em;text-transform:uppercase;opacity:.7;border-bottom:1px solid var(--rule)}
+thead + tbody tr:first-child td{padding-top:13px}
 
 tbody tr{position:relative;cursor:pointer;transition:background .12s,color .12s}
 tbody tr.soon{cursor:default}
 tbody tr.soon td{opacity:.75}
 tbody tr.soon:hover td,tbody tr.soon.on td{opacity:1}
-tbody tr:hover,tbody tr:focus-within,tbody tr.on{background:var(--hover)}   /* quiet hover: light silver */
+tbody tr:hover,tbody tr:focus-within,tbody tr.on{background:var(--ink);color:var(--paper)}   /* hover: the row turns ink */
+tbody tr:hover td,tbody tr:focus-within td,tbody tr.on td{border-bottom-color:var(--ink)}
 tbody tr:focus-within a{outline:none}
 tbody tr:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 /* the last hovered row is not kept highlighted once the pointer leaves the list */
@@ -81,6 +82,7 @@ tr.drawer,tr.drawer:hover{background:none!important;color:inherit!important;curs
 tr.drawer > td{padding:0 0 14px;border-bottom:1px solid var(--row-line)}
 tr.drawer .preview{display:block!important;position:static;max-width:420px}
 @media (max-width:760px){
-  tbody tr.open{background:var(--hover)}
+  tbody tr.open{background:var(--ink);color:var(--paper)}
+  tbody tr.open td{border-bottom-color:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){tbody tr{transition:none}}

@@ -1,4 +1,6 @@
 /* WORK PAGE STYLE SHEET - the spec-sheet layout of every project page (loaded after base.css). */
+/* the bar runs full width like every page; the sheet itself keeps the spec-sheet width, centred */
+.page>.head,.page>.grid,.page>.text,.page>#sheet-block,.page>.foot{max-width:952px;margin-left:auto;margin-right:auto}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:start}
 
 /* boxes */

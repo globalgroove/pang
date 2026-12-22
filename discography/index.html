@@ -45,11 +45,14 @@ const PAGE = {
 <style>
 /* discography page only: square covers, narrower frame, wider list. Type comes from assets/list.css */
 :root{--frame-ratio:1/1}
-.cols{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.cols{grid-template-columns:var(--panel-w) minmax(0,1fr)}
 tbody tr{cursor:default}
 td.t.a{font-weight:400}      /* artist regular, title medium, as in the type test */
 td.tt{font-weight:500}
 td.role{white-space:nowrap}
+/* catalogue look, as in C-Pentane: the whole list in Geist Mono; the year a little dimmed */
+tbody td,tbody td.t.a,tbody td.tt{font-family:var(--list-mono);letter-spacing:0}
+tbody td.yr{opacity:.6}
 /* fixed columns: a title too long for its column is cut with ".." (the full title is in the panel) */
 table{table-layout:fixed}
 th:nth-child(1),td:nth-child(1){width:27%}

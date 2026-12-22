@@ -13,6 +13,7 @@
    ===================================================================== */
 const SITE = {
 
+  navSearch: false,                      // the search in the menu. true = shown (worth it once the lists grow)
   title: "PANG",                                     // small title next to the logo, top left on every page
 
   logo: { src: "", alt: "Home", mark: "globe" },
@@ -32,7 +33,8 @@ const SITE = {
   menu: [
     ["Discography", "discography/index.html"],
     ["Work",        "work/index.html"],
-    ["About",       "about/index.html"]
+    ["About",       "about/index.html"],
+    ["Info",        "info/index.html"]      // trial: About as one sheet. Keep one of the two later
   ],
 
   /* ---- PROJECTS: one block per project page -------------------------- */

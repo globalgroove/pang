@@ -48,7 +48,7 @@ const PAGE = {
 /* landing page only: the same two columns as the list pages */
 /* side banner: quiet, silver like the page, small Geist Mono */
 .tab-side{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);font:500 13px/1 var(--nav);letter-spacing:.14em;padding:12px 6px;opacity:.6}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 22px;align-items:start;margin-top:28px}
+.cols{display:grid;grid-template-columns:var(--panel-w) minmax(0,1fr);gap:0 var(--col-gap);align-items:start;margin-top:28px}
 .text{margin:0 0 18px}
 .text p{margin:0 0 .8em;font:400 15px/1.55 var(--label);hyphens:auto}
 .text p:last-child{margin-bottom:0}
