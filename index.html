@@ -134,6 +134,8 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
 .info a.row:hover,.info a.row:focus-visible{text-decoration:none}
 .list:hover .row{opacity:.45}
 .list .row:hover,.list .row:focus-visible{opacity:1;outline:none}
+.disco .row .yr:empty::before{content:"\00a0"}   /* keeps the row height when the year is not repeated */
+@media (max-width:760px){.disco .row .yr:empty{display:none}}
 .full{display:inline-block;margin:0 0 1.6em;opacity:.55}
 /* one title */
 .entry{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 24px}
@@ -322,13 +324,18 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
         if (com.length) { body.appendChild(el('p', 'grp-hd', S.commercialHeading || 'Commercial')); body.appendChild(workList(com)); }
       },
       discography: function(){
-        var w = el('div', 'list');
-        items.filter(function(i){ return i.kind === 'release'; }).forEach(function(it){
-          w.appendChild(rowEl([
-            { v: it.artist, cls: 'c12' }, { v: it.title, cls: 'c12' },
-            { v: it.role, cls: 'opt' }, { v: it.format, cls: 'opt' }, { v: it.year, cls: 'dim' }
-          ], it));
-        });
+        // newest first; the year only on the first release of each year, as a quiet marker
+        var w = el('div', 'list disco'), last = null;
+        items.filter(function(i){ return i.kind === 'release'; })
+          .map(function(it, n){ return { it: it, n: n }; })
+          .sort(function(a, b){ return (parseInt(b.it.year, 10) || 0) - (parseInt(a.it.year, 10) || 0) || a.n - b.n; })
+          .forEach(function(x){
+            var it = x.it, y = it.year === last ? '' : it.year; last = it.year;
+            w.appendChild(rowEl([
+              { v: y, cls: 'dim yr' }, { v: it.artist, cls: 'c12' }, { v: it.title, cls: 'c12' },
+              { v: it.role, cls: 'dim opt' }, { v: it.format, cls: 'dim opt' }
+            ], it));
+          });
         body.appendChild(w);
       },
       cv: function(){
