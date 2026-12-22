@@ -46,7 +46,7 @@ const PAGE = {
 <style>
 /* work page only: portrait frame, the same list type as Discography (assets/list.css) */
 :root{--frame-ratio:4/5}
-.cols{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.cols{grid-template-columns:var(--panel-w) minmax(0,1fr)}
 td.a{font-weight:400}          /* artist regular, title medium, as on Discography */
 td.role{white-space:nowrap}
 td .l2{display:block;margin-top:2px;font:400 calc(var(--list-size) - 1px)/1.4 var(--list-sans);opacity:.7}

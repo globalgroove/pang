@@ -5,33 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <!-- =====================================================================
-     LANDING PAGE  (site root: /index.html)
+     LANDING SHEET  (index.html)  -  the whole site on one page
      CONTENT BLOCK  -  THIS IS THE ONLY PART YOU NEED TO EDIT HERE
      =====================================================================
-     The site title and the menu (always open here, with the search) come
-     from assets/site.js. Below them, optional info lines, text and an image.
+     Top: a short line, the introduction, services, place, the three lists, contact.
+     Middle: an empty display area. Work, Discography and CV open there, and so does
+     any title from the wall at the bottom. The page never grows: long lists scroll
+     inside the middle. Esc (or the same word again) clears it.
+     Bottom: the fields worked in, and the wall of titles, built by itself from
+     "projects", "commercial" and "releases" in assets/site.js.
+     The lists, the CV and the email also come from assets/site.js.
 
      Rules:
        - Keep the quotation marks "like this" and the commas at line ends.
-       - A quotation mark inside a value needs a backslash: "12\" LP"
+       - Links are written relative to the site root, e.g. "work/redskyfalls/index.html".
      ===================================================================== -->
 <script>
 const PAGE = {
 
-  root: "",                      // path back to the site root: "" here (top folder)
-  menuFixed: true,               // the menu is always open on this page, without the arrow
+  root: "",                      // path back to the site root (this page is at the root)
+  browserTitle: "pang",
 
-  browserTitle: "pang",                  // text on the browser tab
-  sideTab: "PANG",                // text in the black box on the right edge. "" hides it
+  /* ---- FIRST COLUMN ----------------------------------------------------- */
+  line: "Soft focus",
 
-  /* ---- INFO LINES (left column):  [ "label", "value" ]. [] hides them ---- */
-  info: [],
+  /* ---- INTRODUCTION: one or two short paragraphs ----------------------- */
+  intro: [
+    "pang is a sound studio for performance, exhibitions and sound recording. Work covers composition, sound design and production, implementation in the venue's speaker system, and live performance where the piece requires it. Clients include choreographers, visual artists, curators, studios and bands."
+  ],
 
-  /* ---- TEXT (left column): list of paragraphs, [] hides it ---------- */
-  text: [],
+  /* ---- SERVICES: one line each ----------------------------------------- */
+  servicesHeading: "Services",
+  services: [
+    "Sound design and composition",
+    "Spatial audio and multichannel implementation",
+    "Live sound performance",
+    "Recording, mixing and mastering",
+    "Music production",
+    "Sound systems and devices, designed and built",
+    "Exhibition AV integration",
+    "Sound dramaturgy and consulting"
+  ],
 
-  /* ---- IMAGE (right column, 3:2 landscape). "" = no image ----------- */
-  figure: { src: "", alt: "" },
+  /* ---- RECENT: optional notes under the services. [] hides it -------- */
+  /* title: work and author (in ink); detail: role and place (grey, underneath) */
+  recentHeading: "Recent",
+  recent: [
+    { title: "Agora baixou o sol, Luísa Saraiva", detail: "Sound direction, Radial System, Berlin", link: "work/agora-baixou-o-sol/index.html", linkText: "Project page" },
+    { title: "RedSkyFalls, Alexandre Estrela", detail: "AV implementation, Portugal Pavilion, 61st Venice Biennale", link: "work/redskyfalls/index.html", linkText: "Project page" }
+  ],
+
+  /* ---- PLACE (fifth column, above the lists) ---------------------------- */
+  place: [ "Based in Porto" ],
+
+  /* ---- THE LISTS that open in the middle: their names, in this order ---- */
+  views: { work: "Work", discography: "Discography", cv: "CV" },
+  projectsHeading: "Projects",
+  cvLink: "",                    // e.g. "about/index.html": a quiet "Full page" link above the CV. "" = none
+
+  /* ---- DETAILS of one title (from the wall): labels, in this order ------ */
+  labels: { title: "Title", artist: "Artist", client: "Client", brand: "End client", role: "Role",
+            format: "Format", label: "Label", year: "Year", premiere: "Premiere" },
+  pageLink: "Project page",
+  discogsLink: "Discogs",
+
+  /* ---- BOTTOM ----------------------------------------------------------- */
+  fields: "Fields: contemporary dance, theatre, exhibitions, music releases, fashion, film and video."
 };
 </script>
 <!-- ===================== END OF CONTENT BLOCK ===================== -->
@@ -39,73 +78,341 @@ const PAGE = {
 <title>pang</title>
 <link rel="icon" type="image/png" href="id/favicon.png">
 <link rel="apple-touch-icon" href="id/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/base.css">
 <script src="assets/site.js"></script>
 <style>
-/* landing page only: the same two columns as the list pages */
-/* side banner: quiet, silver like the page, small Geist Mono */
-.tab-side{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);font:500 13px/1 var(--nav);letter-spacing:.14em;padding:12px 6px;opacity:.6}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 22px;align-items:start;margin-top:28px}
-.text{margin:0 0 18px}
-.text p{margin:0 0 .8em;font:400 15px/1.55 var(--label);hyphens:auto}
-.text p:last-child{margin-bottom:0}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 28px;margin:0 0 18px;font-size:14px}
-.meta dt{letter-spacing:.14em}
-.meta dd{margin:0;font-family:var(--value);font-size:13px}
-.fig-wrap{margin:0}
-.frame{position:relative;aspect-ratio:1.6/1}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:var(--paper)}
-[hidden]{display:none!important}
-@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+/* LANDING SHEET: one page on an eight-column grid, after a printed studio sheet.
+   One face, one size; hierarchy from position and spacing. The page is exactly one screen high:
+   the top block, an empty middle that the lists open into (scrolling inside), the wall at the foot. */
+:root{--info-size:10.5px;--info-lh:1.2;
+  --info-face:"Neue Haas Grotesk Text Pro","Neue Haas Unica","Helvetica Neue",Helvetica,Arial,sans-serif}   /* Helvetica Neue Medium on Macs */
+.page{padding:28px 24px}
+body.sheet::before{content:none;display:none}   /* no black bar on the sheet */
+.info{display:flex;flex-direction:column;height:calc(100vh - 56px);font:500 var(--info-size)/var(--info-lh) var(--info-face);letter-spacing:.015em;-webkit-font-smoothing:antialiased}
+.info p{margin:0}
+.info a{text-decoration:none}
+.info a:hover,.info a:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;outline:none}
+.info button{background:none;border:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;text-align:left}
+.g8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 24px}
+.dim{opacity:.5}
+
+/* ---- top ---- */
+.top{flex:none;align-items:start}
+.c-line{grid-column:1}
+.c-intro{grid-column:2 / span 3;max-width:62ch}
+.c-intro p+p{margin-top:calc(var(--info-size) * var(--info-lh))}
+.c-svc{grid-column:5 / span 2}
+.c-place{grid-column:7}
+.c-mail{grid-column:8}
+.hd{margin:0 0 .9em}
+ul.sq{list-style:none;margin:0;padding:0}
+ul.sq li{position:relative}
+ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:absolute;left:-10px;top:.45em;width:2.5px;height:2.5px;background:currentColor}
+.recent{margin-top:2.2em}
+.recent li+li{margin-top:.9em}
+.recent .det{display:block;opacity:.55}
+.recent .more{display:inline-block;margin-top:.45em;opacity:.55;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}   /* a link, not a third line of details */
+.recent .more:hover{opacity:1}
+.grp+.grp{margin-top:.9em}
+.views button{position:relative;display:block}
+.views button:hover,.views button:focus-visible{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;outline:none}
+.c-mail .acts{display:flex;gap:14px;margin-top:.35em;opacity:.55}
+.c-mail button:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---- middle: the display area. Empty until something is opened; scrolls inside ---- */
+.display{flex:1 1 auto;min-height:0;margin:44px 0 0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.display::-webkit-scrollbar{display:none}
+.display[hidden]{display:block;visibility:hidden}
+.d-in{position:relative;align-items:start;padding-bottom:24px}
+.pic{grid-column:1;position:sticky;top:0;aspect-ratio:1/1}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic img[hidden]{display:none}
+.d-body{grid-column:2 / -1}
+.grp-hd{margin:0 0 .9em}
+.list + .grp-hd{margin-top:2.4em}
+.row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 24px;padding:0 0 .55em;cursor:default}
+.row.go{cursor:pointer}
+.row .c12{grid-column:span 2}
+.row .l2{display:block;opacity:.5}
+.info a.row:hover,.info a.row:focus-visible{text-decoration:none}
+.list:hover .row{opacity:.45}
+.list .row:hover,.list .row:focus-visible{opacity:1;outline:none}
+.disco .row .yr:empty::before{content:"\00a0"}   /* keeps the row height when the year is not repeated */
+@media (max-width:760px){.disco .row .yr:empty{display:none}}
+.full{display:inline-block;margin:0 0 1.6em;opacity:.55}
+/* one title */
+.entry{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 24px}
+.entry dl{grid-column:1 / span 3;display:grid;grid-template-columns:max-content 1fr;gap:0 24px;margin:0}
+.entry dt{opacity:.5}
+.entry dd{margin:0}
+.entry .links{grid-column:1 / span 3;margin-top:1.4em;display:flex;gap:16px}
+
+/* ---- bottom: fixed at the foot ---- */
+.bottom{flex:none;padding-top:28px}
+.info .fields{margin:0 0 2.2em}
+.wall{column-count:8;column-gap:24px}
+.wall button{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wall button:hover,.wall button:focus-visible,.wall button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;outline:none}
+
+/* short screens: the page grows instead of squeezing the middle */
+@media (max-height:620px){ .info{height:auto} .display{max-height:none;min-height:240px} }
+/* medium screens: four columns */
+@media (max-width:1180px){
+  .g8{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .info .c-line{grid-column:1 / -1;margin-bottom:1.4em}
+  .c-intro{grid-column:1 / span 2}
+  .c-svc{grid-column:3 / span 2}
+  .c-place{grid-column:1 / span 2;margin-top:2.4em}
+  .c-mail{grid-column:3 / span 2;margin-top:2.4em}
+  .d-body{grid-column:2 / -1}
+  .row,.entry{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .row .c12{grid-column:auto}
+  .row .opt{display:none}
+  .wall{column-count:4}
+}
+/* phones: one column, normal page; a list opens under the top block */
+@media (max-width:760px){
+  .info{height:auto;--info-size:13px;--info-lh:1.3}
+  .g8{grid-template-columns:minmax(0,1fr)}
+  .info .c-line,.c-intro,.c-svc,.c-place,.c-mail{grid-column:1;margin:0 0 2em}
+  ul.sq li{padding-left:10px}
+  ul.sq li::before{left:0}
+  .views button{padding-left:10px}
+  .views button[aria-pressed=true]::before{left:0}
+  .display{margin:0;overflow:visible}
+  .display[hidden]{display:none}
+  .pic{display:none}
+  .d-body{grid-column:1}
+  .row{display:block;padding-bottom:.9em}
+  .row>span{display:block}
+  .row>span+span{opacity:.5}
+  .row .l2{display:inline;opacity:1}
+  .row .l2::before{content:", "}
+  .row .opt,.row .opt2{display:none}
+  .list:hover .row{opacity:1}
+  .entry{grid-template-columns:minmax(0,1fr)}
+  .bottom{padding-top:24px}
+  .wall{column-count:2;column-gap:16px}
+}
 </style>
 </head>
-<body>
+<body class="sheet">
 <div class="page" id="top">
 
-  <h1 class="sr" id="h1">pang</h1>
-  <nav class="site" id="site"></nav>
+  <main class="info">
+    <h1 class="sr">pang</h1>
+    <section class="top g8">
+      <p class="c-line" id="line"></p>
+      <div class="c-intro" id="intro"></div>
+      <div class="c-svc">
+        <p class="hd" id="svc-hd"></p>
+        <ul class="sq" id="svc"></ul>
+        <div class="recent" id="recent-box">
+          <p class="hd" id="recent-hd"></p>
+          <ul class="sq" id="recent"></ul>
+        </div>
+      </div>
+      <div class="c-place">
+        <div class="grp" id="place"></div>
+        <div class="grp views" id="views"></div>
+      </div>
+      <div class="c-mail" id="mail"></div>
+    </section>
 
-  <div class="tabs-side" id="tabs-side"><div class="tab-side" id="tab-side" aria-hidden="true"></div></div>
+    <section class="display" id="display" hidden aria-live="polite">
+      <div class="d-in g8">
+        <div class="pic" aria-hidden="true"><img id="pic" alt="" hidden></div>
+        <div class="d-body" id="dbody"></div>
+      </div>
+    </section>
 
-  <div class="cols" id="cols">
-    <main>
-      <dl class="meta" id="info"></dl>
-      <div class="text" id="text"></div>
-    </main>
-    <aside>
-      <figure class="fig-wrap" id="fig"></figure>
-    </aside>
-  </div>
+    <section class="bottom">
+      <p class="fields" id="fields"></p>
+      <div class="wall" id="wall"></div>
+    </section>
+  </main>
 </div>
 
-<script src="assets/base.js"></script>
-<!-- LANDING BUILDER. Reads the PAGE block above. No need to edit. -->
+<!-- SHEET BUILDER. Reads the PAGE block above and assets/site.js. No need to edit. -->
 <script>
 (function(){
   try {
-    var C = PAGE, root = C.root || '', S = (typeof SITE !== 'undefined') ? SITE : {};
+    var C = PAGE, root = C.root || '', S = (typeof SITE !== 'undefined') ? SITE : {}, L = C.labels;
     function $(id){ return document.getElementById(id); }
     function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+    function href(h){ return /^(https?:|mailto:)/.test(h) ? h : root + h; }
+    function link(text, h){ var a = el('a', null, text); a.href = href(h); if (/^https?:/.test(h)) { a.target = '_blank'; a.rel = 'noopener'; } return a; }
 
     document.title = C.browserTitle;
-    if (S.title) $('h1').textContent = S.title;
-    if (C.sideTab) $('tab-side').textContent = C.sideTab;
-    else { $('tabs-side').remove(); document.querySelector('.page').classList.add('no-tabs'); }
 
-    (C.info || []).forEach(function(r){ $('info').appendChild(el('dt', null, r[0])); $('info').appendChild(el('dd', null, r[1])); });
-    $('info').hidden = !(C.info || []).length;
-    (C.text || []).forEach(function(t){ var p = el('p'); p.innerHTML = t; $('text').appendChild(p); });
-    $('text').hidden = !(C.text || []).length;
+    // ---- top ----
+    $('line').textContent = C.line || '';
+    (C.intro || []).forEach(function(t){ var p = el('p'); p.innerHTML = t; $('intro').appendChild(p); });
+    $('svc-hd').textContent = C.servicesHeading || '';
+    (C.services || []).forEach(function(s){ $('svc').appendChild(el('li', null, s)); });
+    if ((C.recent || []).length) {
+      $('recent-hd').textContent = C.recentHeading || '';
+      C.recent.forEach(function(r){
+        var li = el('li', null, r.title || r.text || '');
+        if (r.detail) li.appendChild(el('span', 'det', r.detail));
+        if (r.link) { var m = link((r.linkText || 'More') + ' →', r.link); m.className = 'more'; li.appendChild(m); }
+        $('recent').appendChild(li);
+      });
+    } else $('recent-box').remove();
+    (C.place || []).forEach(function(t){ $('place').appendChild(el('p', null, t)); });
 
-    var f = C.figure || {};
-    if (f.src){ var fr = el('div', 'frame'), im = new Image(); im.src = root + f.src; im.alt = f.alt || ''; im.onerror = function(){ im.hidden = true; }; fr.appendChild(im); $('fig').appendChild(fr); }
-    $('cols').hidden = !(C.info || []).length && !(C.text || []).length && !f.src;
+    // contact: from "contact" in assets/site.js. Email gets Copy and Write
+    (S.contact || []).forEach(function(c){
+      var d = el('div', 'grp'), mail = /^email$/i.test(c.channel) || (/@/.test(c.link) && !/^https?:/.test(c.link));
+      var v = el('p', null, c.value); d.appendChild(v);
+      if (mail && c.link) {
+        var addr = c.link.replace(/^mailto:/, ''), acts = el('p', 'acts'), b = el('button', null, 'Copy'), w = el('a', null, 'Write ↗');
+        b.type = 'button'; w.href = 'mailto:' + addr;
+        b.addEventListener('click', function(){
+          try { navigator.clipboard.writeText(addr).then(function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1600); }); } catch (e) {}
+        });
+        acts.appendChild(b); acts.appendChild(w); d.appendChild(acts);
+      } else if (c.link) { v.textContent = ''; v.appendChild(link(c.value, c.link)); }
+      $('mail').appendChild(d);
+    });
+
+    // ---- the display area ----
+    var disp = $('display'), body = $('dbody'), pic = $('pic'), current = null, want = '';
+    var narrow = window.matchMedia('(max-width: 760px)');
+    function setPic(src){
+      want = src; pic.hidden = true;
+      if (!src) return;
+      var im = new Image();
+      im.onload = function(){ if (want === src) { pic.src = src; pic.hidden = false; } };
+      im.src = src;
+    }
+    function rowEl(cells, item, go){
+      var r = el(go ? 'a' : 'div', 'row' + (go ? ' go' : ''));
+      if (go) r.href = href(go);
+      else if (item) { r.tabIndex = 0; r.classList.add('go'); r.addEventListener('click', function(){ open('entry', item); }); r.addEventListener('keydown', function(e){ if (e.key === 'Enter') open('entry', item); }); }
+      cells.forEach(function(c){
+        var d = el('span', c.cls || null);
+        if (Array.isArray(c.v)) { d.appendChild(document.createTextNode(c.v[0] || '')); if (c.v[1]) d.appendChild(el('span', 'l2', c.v[1])); }
+        else d.textContent = c.v || '';
+        r.appendChild(d);
+      });
+      if (item) {
+        r.addEventListener('mouseenter', function(){ setPic(item.img ? root + item.img : ''); });
+        r.addEventListener('focus', function(){ setPic(item.img ? root + item.img : ''); });
+      }
+      return r;
+    }
+    // every title on the site, as one kind of item
+    var items = [];
+    (S.projects || []).forEach(function(p){ items.push({ kind:'project', title:p.title, artist:p.artist, role:p.role, format:p.format, year:p.year, premiere:p.premiere, link:p.link, img:p.image }); });
+    (S.commercial || []).forEach(function(p){ items.push({ kind:'commercial', title:p.title, client:p.client, brand:p.brand, role:p.role, format:p.format, year:p.year, link:p.link, img:p.image }); });
+    (S.releases || []).forEach(function(r){ items.push({ kind:'release', title:r.title, artist:r.artist, role:r.role, format:r.format, label:r.label, year:r.year, img:r.cover, discogs:r.discogs || S.discogs }); });
+
+    function workList(list){
+      var w = el('div', 'list');
+      list.forEach(function(it){
+        w.appendChild(rowEl([
+          { v: it.title, cls: 'c12' },
+          { v: it.brand ? [it.client, 'for ' + it.brand] : (it.artist || it.client), cls: 'c12' },
+          { v: it.role, cls: 'c12 opt' },
+          { v: it.year, cls: 'dim' }
+        ], it, it.link));
+      });
+      return w;
+    }
+    var views = {
+      work: function(){
+        body.appendChild(el('p', 'grp-hd', C.projectsHeading || 'Projects'));
+        body.appendChild(workList(items.filter(function(i){ return i.kind === 'project'; })));
+        var com = items.filter(function(i){ return i.kind === 'commercial'; });
+        if (com.length) { body.appendChild(el('p', 'grp-hd', S.commercialHeading || 'Commercial')); body.appendChild(workList(com)); }
+      },
+      discography: function(){
+        // newest first; the year only on the first release of each year, as a quiet marker
+        var w = el('div', 'list disco'), last = null;
+        items.filter(function(i){ return i.kind === 'release'; })
+          .map(function(it, n){ return { it: it, n: n }; })
+          .sort(function(a, b){ return (parseInt(b.it.year, 10) || 0) - (parseInt(a.it.year, 10) || 0) || a.n - b.n; })
+          .forEach(function(x){
+            var it = x.it, y = it.year === last ? '' : it.year; last = it.year;
+            w.appendChild(rowEl([
+              { v: y, cls: 'dim yr' }, { v: it.artist, cls: 'c12' }, { v: it.title, cls: 'c12' },
+              { v: it.role, cls: 'dim opt' }, { v: it.format, cls: 'dim opt' }
+            ], it));
+          });
+        body.appendChild(w);
+      },
+      cv: function(){
+        if (C.cvLink) { var f = link('Full page', C.cvLink); f.className = 'full'; body.appendChild(f); }
+        (S.cv || []).forEach(function(sec){
+          body.appendChild(el('p', 'grp-hd', sec.heading));
+          var w = el('div', 'list cv');
+          (sec.rows || []).forEach(function(r){
+            w.appendChild(rowEl([
+              { v: r[0], cls: 'dim' }, { v: r[1], cls: 'c12' }, { v: r[2], cls: 'c12 opt' }, { v: r[3], cls: 'c12 opt2' }
+            ]));
+          });
+          body.appendChild(w);
+        });
+      },
+      entry: function(it){
+        var e = el('div', 'entry'), dl = el('dl');
+        ['title', 'artist', 'client', 'brand', 'role', 'format', 'label', 'year', 'premiere'].forEach(function(k){
+          if (!it[k]) return;
+          dl.appendChild(el('dt', null, L[k])); dl.appendChild(el('dd', null, it[k]));
+        });
+        e.appendChild(dl);
+        var ls = el('p', 'links');
+        if (it.link) ls.appendChild(link(C.pageLink + ' →', it.link));
+        if (it.discogs) ls.appendChild(link(C.discogsLink + ' ↗', it.discogs));
+        if (ls.children.length) e.appendChild(ls);
+        body.appendChild(e);
+        setPic(it.img ? root + it.img : '');
+      }
+    };
+
+    // the three words that open the lists
+    var vb = {};
+    Object.keys(C.views || {}).forEach(function(k){
+      var b = el('button', null, C.views[k]); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){ current === k ? close() : open(k); });
+      vb[k] = b; $('views').appendChild(b);
+    });
+    var wallBtns = [];
+    function mark(k, it){
+      Object.keys(vb).forEach(function(x){ vb[x].setAttribute('aria-pressed', x === k ? 'true' : 'false'); });
+      wallBtns.forEach(function(w){ w.b.setAttribute('aria-pressed', w.it === it ? 'true' : 'false'); });
+    }
+    function open(k, it){
+      body.textContent = ''; setPic(''); disp.scrollTop = 0;
+      views[k](it);
+      disp.hidden = false; current = k === 'entry' ? it : k; mark(k, it);
+      try { history.replaceState(null, '', k === 'entry' ? location.pathname : '#' + k); } catch (e) {}
+      if (narrow.matches) disp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function close(){
+      body.textContent = ''; setPic(''); disp.hidden = true; current = null; mark(null, null);
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    }
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && current) close(); });
+
+    // ---- bottom: fields, and the wall of every title (alphabetical); each opens its details ----
+    $('fields').textContent = C.fields || '';
+    var coll = (typeof Intl !== 'undefined' && Intl.Collator) ? new Intl.Collator('pt', { sensitivity: 'base' }) : null;
+    items.slice().sort(function(a, b){ return coll ? coll.compare(a.title, b.title) : a.title.localeCompare(b.title); })
+      .forEach(function(it){
+        var b = el('button', null, it.title); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+        b.title = [it.artist || it.client, it.year].filter(Boolean).join(', ');
+        b.addEventListener('click', function(){ current === it ? close() : open('entry', it); });
+        wallBtns.push({ b: b, it: it }); $('wall').appendChild(b);
+      });
+
+    // arriving with #work, #discography or #cv (e.g. back from a project page): open that list
+    var h = location.hash.slice(1);
+    if (views[h] && h !== 'entry') open(h);
   } catch (e) {
     console.error(e);
-    document.body.insertAdjacentHTML('afterbegin', '<p style="padding:12px;font:14px monospace">Content error: check the quotation marks and commas in the content block at the top of the file.</p>');
+    document.body.insertAdjacentHTML('afterbegin', '<p style="padding:12px;font:14px monospace">Content error: check the quotation marks and commas in the content block at the top of the file, or in assets/site.js.</p>');
   }
 })();
 </script>

@@ -3,7 +3,7 @@
 
    COLOUR SCHEME: light silver on every device (the visitor's dark mode is ignored).
    --accent (electric blue) marks the small things: side tab, hovered rows, the menu underline and
-   the search line. Hovers are quiet: --hover, a pinch darker than the page. The image panels stay ink (assets/list.css).
+   the search line. List rows turn ink on hover; search results use --hover, a pinch darker than the page. The image panels stay ink (assets/list.css).
    To go back to following the visitor's light / dark setting, use the earlier values:
      light  --paper:#ECEBE6; --ink:#141413; --rule:#8d8b84; --tab-text:#ECEBE6
      dark   --paper:#171716; --ink:#E6E4DD; --rule:#6b6963; --tab-text:#171716  (inside @media (prefers-color-scheme:dark)) */
@@ -14,6 +14,8 @@
   --value:"IBM Plex Mono","Zen Kaku Gothic New",ui-monospace,Menlo,Consolas,monospace;
   --nav:"Geist","Helvetica Neue",Arial,sans-serif;     /* site title: the face of the page headings */
   --nav-mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;   /* menu sections and search: the small label face */
+  --panel-w:360px;              /* width of the image panel on the left of every list page */
+  --col-gap:36px;               /* gap between the panel and the lists */
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -21,8 +23,8 @@
 *,*::before,*::after{box-sizing:border-box}
 html{height:100%;scroll-behavior:smooth;scroll-padding-top:56px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--label);font-size:15px;line-height:1.35;min-height:100%}
-.page{position:relative;max-width:1000px;margin:0 auto;padding:28px 56px 48px 20px;overflow-x:clip}
-.page.no-tabs{padding-right:20px}
+.page{position:relative;margin:0;padding:28px 64px 48px 24px;overflow-x:clip}   /* full width, a small margin each side (the right one leaves room for the side tab) */
+.page.no-tabs{padding-right:24px}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -114,8 +116,8 @@ a.tab-side:hover,a.tab-side:focus-visible{background:var(--accent);color:var(--t
 .nq-wrap.native input{caret-color:var(--ink)}
 .nq-wrap input::-webkit-search-cancel-button{display:none}
 .nq-measure{position:absolute;visibility:hidden;white-space:pre;font:400 11px var(--nav-mono);letter-spacing:.04em;pointer-events:none}
-.nq-cursor{position:absolute;top:50%;left:0;width:6px;height:12px;margin-top:-6px;background:#6f706e;pointer-events:none}
-.nav-search:focus-within .nq-cursor{animation:nq-blink 1.06s steps(1,end) infinite}   /* blinks only once the field is clicked */
+.nq-cursor{position:absolute;top:50%;left:0;width:6px;height:1px;margin-top:5px;background:#6f706e;pointer-events:none;animation:nq-blink 1.06s steps(1,end) infinite}   /* idle: a thin blinking dash */
+.nav-search:focus-within .nq-cursor{height:12px;margin-top:-6px}   /* clicked: the thicker block, still blinking */
 .nq-cursor.typing{animation:none}
 .nq-cursor[hidden]{display:none}
 @keyframes nq-blink{0%{opacity:1}50%{opacity:0}}
@@ -132,14 +134,13 @@ a.tab-side:hover,a.tab-side:focus-visible{background:var(--accent);color:var(--t
 /* desktop: the menu opens to the right of the title as one line of sections;
    the chevron turns to point back left while it is open. Phones keep the vertical list above. */
 @media (min-width:761px){
-  /* the nav follows the list pages' two columns: title over the left column,
-     the menu starting where the right column starts, so it lines up with the tables on every page */
-  .site{position:sticky;top:env(safe-area-inset-top,0px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 22px;align-items:center;min-height:28px}
-  .site-menu{grid-column:2;display:flex;align-items:center;min-width:0;border:0;white-space:nowrap;margin-left:-1px}   /* section text starts where the table text starts */
+  /* one short line at the top left: the title, then the sections right after it */
+  .site{position:sticky;top:env(safe-area-inset-top,0px);display:flex;flex-direction:row;align-items:center;gap:0 28px;min-height:28px}
+  .site-menu{display:flex;align-items:center;min-width:0;flex:1;border:0;white-space:nowrap}
   .site-menu[hidden]{display:none}
   .site-menu li+li{border-top:0}
   .site-menu a{position:relative;padding:3px 9px}
-  .nav-search{flex:1;min-width:120px;padding:0 0 0 16px}                 /* the search fills the rest of the row, up to the right edge */
+  .nav-search{flex:0 0 auto;width:210px;margin-left:auto;padding:0 0 0 16px}   /* the search sits at the right end of the row */
   .nav-hits{left:auto;right:0}
   .site-btn[aria-expanded=true]::after{transform:rotate(135deg) translate(-1px,-1px)}
 }
@@ -147,5 +148,31 @@ a.tab-side:hover,a.tab-side:focus-visible{background:var(--accent);color:var(--t
 
 @media (pointer:coarse){.site-menu a,.sub-btn{padding-top:10px;padding-bottom:10px}}
 /* phones zoom in on text fields under 16 px: keep search fields at 16 px on touch screens */
-@media (pointer:coarse){.nq-wrap input,.nq-measure{font-size:16px}.nq-cursor{height:16px;margin-top:-8px;width:8px}}
+@media (pointer:coarse){.nq-wrap input,.nq-measure{font-size:16px}.nq-cursor{width:8px;margin-top:7px}.nav-search:focus-within .nq-cursor{height:16px;margin-top:-8px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-btn::after,.sub-btn::after{transition:none}}
+
+/* TOP BANNER: the title line is a black bar across the whole width of the screen, silver letters.
+   Wide screens: a fixed strip behind it (body::before), so it reaches both edges on every page.
+   Phones: the box-shadow + clip-path pair stretches the black to both screen edges. */
+.site,.site-head,.site-menu{background:var(--ink);color:var(--paper)}
+.site-btn{color:var(--paper)}
+.site-menu,.site-menu li+li,.site-menu ul,.sub-row>a+.sub-btn{border-color:#2c2d2d}
+.site-head,.site-menu{box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(-100vmax -100vmax 0 -100vmax)}
+@media (min-width:761px){
+  /* wide screens: a fixed black strip across the top of the screen; the title line sits on it */
+  body::before{content:"";position:fixed;top:0;left:0;right:0;height:52px;background:var(--ink);z-index:7}
+  .site{margin:-28px 0 20px;padding:14px 0;min-height:52px}
+  .site-head,.site-menu{box-shadow:none;clip-path:none}
+}
+@media (max-width:760px){
+  .site-head{margin:-28px 0 0;padding:14px 0}
+  .site-menu{margin:0 0 16px;border-top:0}
+}
+/* project pages: the close box sits inside the black bar, top right, in silver */
+@media (min-width:761px){
+  .close{top:calc(16px + env(safe-area-inset-top,0px));background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px #5b5c5b;z-index:9}
+  .close:hover,.close:focus-visible{background:var(--paper);color:var(--ink)}
+}
+
+/* no sections in SITE.menu: the bar shows the title alone */
+.site.no-menu .site-btn,.site.no-menu .site-menu{display:none}
