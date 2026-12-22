@@ -27,11 +27,11 @@ const PAGE = {
   browserTitle: "pang",
 
   /* ---- FIRST COLUMN ----------------------------------------------------- */
-  line: "Soft focus",
+  line: "pang",
 
   /* ---- INTRODUCTION: one or two short paragraphs ----------------------- */
   intro: [
-    "pang is a sound studio for performance, exhibitions and sound recording. Work covers composition, sound design and production, implementation in the venue's speaker system, and live performance where the piece requires it. Clients include choreographers, visual artists, curators, studios and bands."
+    "Sound studio. Work covers composition, sound design and system engineering. Clients include choreographers, visual artists, curators, AV studios and brands."
   ],
 
   /* ---- SERVICES: one line each ----------------------------------------- */
@@ -68,7 +68,7 @@ const PAGE = {
             format: "Format", label: "Label", year: "Year", premiere: "Premiere" },
   pageLink: "Project page",
   creditsHeading: "Credits",
-  imagePlaceholder: true,        // projects without images show an empty frame under the text. false = nothing
+  imagePlaceholder: true,        // projects without images show an empty frame in the right column. false = nothing
   presentationsHeading: "Presentations",
   discogsLink: "Discogs",
 
@@ -165,13 +165,11 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
 .entry .rcol{grid-column:4 / span 3}
 .entry .etext{max-width:62ch}
 .entry .etext p+p{margin-top:calc(var(--info-size) * var(--info-lh))}
-.entry .eimg{margin-top:1.8em}
-.entry .etext + .eimg{margin-top:1.8em}
-.entry .eimg:first-child{margin-top:0}
+.entry .eimg{grid-column:7}   /* the images: the column furthest right, under the email */
 .entry .big{aspect-ratio:3/2}
 .entry .big img{width:100%;height:100%;object-fit:cover;display:block}
 .entry .big.empty{box-shadow:inset 0 0 0 1px var(--rule)}
-.entry .thumbs{margin-top:8px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.entry .thumbs{margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .entry .thumbs button{padding:0;aspect-ratio:1/1;overflow:hidden}
 .entry .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 
@@ -194,8 +192,9 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
   .c-mail{grid-column:3 / span 2;margin-top:2.4em}
   .d-body{grid-column:2 / -1}
   .row,.entry{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .entry .lcol,.entry .rcol{grid-column:1 / -1;margin-top:1.6em}
+  .entry .lcol,.entry .rcol,.entry .eimg{grid-column:1 / -1;margin-top:1.6em}
   .entry .lcol{margin-top:0}
+  .entry .eimg{grid-column:1 / span 1}
   .entry .side-col dd{white-space:normal}
   .entry dl.basics{margin-top:0}
   .row .c12{grid-column:auto}
@@ -455,9 +454,11 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
           it.text.forEach(function(t){ var p = el('p'); p.innerHTML = t; tx.appendChild(p); });
           rc.appendChild(tx);
         }
-        // images: under the text, at its width; the first large, the rest as small squares that swap in
+        // images: in the column furthest right; the first one framed, the rest as small squares that swap in
+        var ib = null;
         if (it.kind === 'project' && it.id && ((it.images || []).length || C.imagePlaceholder)) {
-          var ib = el('div', 'eimg'), big = el('div', 'big'), bi = new Image();
+          ib = el('div', 'eimg');
+          var big = el('div', 'big'), bi = new Image();
           bi.alt = ''; big.appendChild(bi); ib.appendChild(big);
           if ((it.images || []).length) {
             bi.src = root + it.images[0];
@@ -467,9 +468,10 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
               ib.appendChild(g);
             }
           } else { bi.remove(); big.classList.add('empty'); }
-          rc.appendChild(ib);
+          ib.dataset.place = 'right';
         }
         if (rc.children.length) e.appendChild(rc);
+        if (ib && ib.dataset.place) e.appendChild(ib);
         var ls = el('p', 'links');
         if (it.link) ls.appendChild(link(C.pageLink + ' →', it.link));
         if (it.discogs) ls.appendChild(link(C.discogsLink + ' ↗', it.discogs));
