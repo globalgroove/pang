@@ -38,8 +38,10 @@ const SITE = {
   /* The table lists them in this order (first here = top row).            */
   /*   title, artist, role, year : shown in the table                      */
   /*   all of them, plus format and premiere : the sheet under the image   */
-  /*   link    : the project page, relative to the site root               */
-  /*             (copy work/_template/ to make a new page)                 */
+  /*   id      : a short name; with it the project opens in full in the    */
+  /*             middle of the sheet (credits, presentations, text, images) */
+  /*   credits, presentations, text, images : the full view (optional)    */
+  /*   link    : an outside page instead, if ever needed ("" = none)       */
   /*   image   : preview image on the Work page, relative to the site root */
   /*   keywords: extra words for the search only (not shown)               */
   /* A project without a page yet: leave link "" (listed, not clickable).  */
@@ -47,14 +49,55 @@ const SITE = {
     {
       title: "Agora baixou o sol", artist: "Luísa Saraiva", role: "Sound direction", format: "Dance", year: "2026",
       premiere: "Radial System, Berlin (DE)",
-      link: "work/agora-baixou-o-sol/index.html",
+      link: "",
+      id: "agora-baixou-o-sol",          // opens in the middle of the sheet; also the address: index.html#agora-baixou-o-sol
+      credits: [
+        ["Choreography and performance", "Luísa Saraiva"],
+        ["Lighting design", "Letícia Scrkycky"],
+        ["Instrument", "Inês Tartaruga Água"],
+        ["Costume design", "Isabelle Lange"],
+        ["Dramaturgical support", "Bibi Dória"],
+        ["Production", ["Bactéria Associação Cultural", "parasites projects"]],
+        ["Co-production", ["DDD – Festival Dias da Dança", "PACT Zollverein"]],
+        ["Duration", "60 min"]
+      ],
+      presentations: [
+        ["May 2026", "Radial System, Berlin (DE), premiere"],
+        ["Apr 2026", "Festival DDD, Porto (PT), pre-premiere"],
+        ["Oct 2026", "Teatro do Bairro Alto, Lisboa (PT)"]
+      ],
+      text: [
+        "A solo by Luísa Saraiva. The title comes from a traditional song from the northwest of Portugal, sung at the end of the working day. The piece works with loss, time and ageing, and with dance as a means of belonging, resistance and pleasure.",
+        "Sound direction covers the composition, a multichannel soundscape built from original music and field recordings, and its implementation in each venue.",
+        "Copper props on stage act as resonating bodies, driven by the sound system. Three dubplates were composed, mixed and mastered for the piece and enter the stage as objects.",
+        "The sound is performed live. Material is triggered and moved through the speaker system in response to the performer's movement, so the position and density of the sound follow the choreography as it unfolds."
+      ],
+      images: [],                        // e.g. ["work/agora-baixou-o-sol/imgs/01.jpg", "..."]: the first is the main one
       image: "work/agora-baixou-o-sol/imgs/cover.jpg",
       keywords: "agora solo ddd radial teatro bairro alto"
     },
     {
       title: "RedSkyFalls", artist: "Alexandre Estrela", role: "AV implementation", format: "Installation", year: "2026",
       premiere: "Portugal Pavilion, Venice Biennale",
-      link: "work/redskyfalls/index.html",
+      link: "",
+      id: "redskyfalls",
+      credits: [
+        ["Artist", "Alexandre Estrela"],
+        ["Curators", "Ana Baliza, Ricardo Nicolau"],
+        ["Commissioner", ["Américo Rodrigues", "Direção-Geral das Artes (DGARTES)"]],
+        ["Exhibition", ["61st International Art Exhibition", "La Biennale di Venezia"]],
+        ["Venue", ["Portugal Pavilion, Fondaco Marcello", "Venice (IT)"]],
+        ["Support", "Fundação EDP"]
+      ],
+      presentations: [
+        ["Apr–May 2026", "Installation"],
+        ["9 May–22 Nov 2026", "Exhibition"]
+      ],
+      text: [
+        "RedSkyFalls is Alexandre Estrela's installation for the Portugal Pavilion at the 61st Venice Biennale. It works as a cybernetic system that reacts in real time, through sound and image, to seismic activity around the planet.",
+        "Implementation of the multichannel AV systems in the pavilion, during the installation period from April to May 2026."
+      ],
+      images: [],
       image: "work/redskyfalls/imgs/cover.jpg",
       keywords: "red sky falls venice biennale portugal pavilion fondaco marcello"
     },
@@ -173,32 +216,32 @@ const SITE = {
     {
       heading: "Stage and dance",
       rows: [
-        [["2026", "Oct"], ["Agora baixou o sol", "Luísa Saraiva"], ["Teatro do Bairro Alto", "Lisboa (PT)"], ["Sound direction", "Sound composition, sound design, spatial-audio implementation and live performance"]],
-        [["2026", "May"], ["Agora baixou o sol", "Luísa Saraiva"], ["Radial System", "Berlin (DE), premiere"], ["Sound direction", "Sound composition, sound design, spatial-audio implementation and live performance"]],
-        [["2026", "Apr"], ["Agora baixou o sol", "Luísa Saraiva"], ["Festival DDD", "Porto (PT), pre-premiere"], ["Sound direction", "Sound composition, sound design, spatial-audio implementation and live performance"]],
-        [["2025", "Nov"], ["Bocarra", "Luísa Saraiva"], ["Alkantara Festival", "CCB, Lisboa (PT)"], ["Sound direction", "Sound composition, sound design, spatial-audio implementation and live performance"]],
-        ["2024", ["Bocarra", "Luísa Saraiva"], ["PACT Zollverein", "Essen (DE)"], ["Sound direction", "Sound composition, sound design, spatial-audio implementation and live performance"]],
-        ["2024", ["Bocarra", "Luísa Saraiva"], ["La Manufacture CDCN", "Bordeaux (FR)"], ["Sound direction", "Sound composition, sound design, spatial-audio implementation and live performance"]],
+        [["2026", "Oct"], ["Agora baixou o sol", "Luísa Saraiva"], ["Teatro do Bairro Alto", "Lisboa (PT)"], ["Sound direction", "OST, sound design, spatial-audio implementation"]],
+        [["2026", "May"], ["Agora baixou o sol", "Luísa Saraiva"], ["Radial System", "Berlin (DE), premiere"], ["Sound direction", "OST, sound design, spatial-audio implementation"]],
+        [["2026", "Apr"], ["Agora baixou o sol", "Luísa Saraiva"], ["Festival DDD", "Porto (PT), pre-premiere"], ["Sound direction", "OST, sound design, spatial-audio implementation"]],
+        [["2025", "Nov"], ["Bocarra", "Luísa Saraiva"], ["Alkantara Festival", "CCB, Lisboa (PT)"], ["Sound direction", "OST, sound design, spatial-audio implementation"]],
+        ["2024", ["Bocarra", "Luísa Saraiva"], ["PACT Zollverein", "Essen (DE)"], ["Sound direction", "OST, sound design, spatial-audio implementation"]],
+        ["2024", ["Bocarra", "Luísa Saraiva"], ["La Manufacture CDCN", "Bordeaux (FR)"], ["Sound direction", "OST, sound design, spatial-audio implementation"]],
         [["2024", "Jul"], ["Bocarra", "Luísa Saraiva"], ["Teatro Rosalía de Castro", "A Coruña (ES)"], ["Research", "Residency"]],
-        [["2024", "Apr"], ["Bocarra", "Luísa Saraiva"], ["Festival DDD", "Porto (PT)"], ["Sound direction", "Sound composition, sound design, spatial-audio implementation and live performance"]],
-        ["2022", ["Tirana", "Luísa Saraiva"], ["Museu como Performance", "Fundação de Serralves, Porto (PT)"], ["Sound dramaturgy", "Consultant"]],
+        [["2024", "Apr"], ["Bocarra", "Luísa Saraiva"], ["Festival DDD", "Porto (PT)"], ["Sound direction", "OST, sound design, spatial-audio implementation"]],
+        ["2022", ["Tirana", "Luísa Saraiva"], ["Museu como Performance", "Serralves, Porto (PT)"], ["Sound dramaturgy", "Consultant"]],
         ["2022", ["Lago Libidinal", "Jonathan Saldanha"], ["CCB", "Lisboa (PT)"], ["Sound design & software development", "Dramaturgy, software development"]],
         ["2022", ["Lago Libidinal", "Jonathan Saldanha"], ["Rivoli, TMP", "Porto (PT)"], ["Sound design & software development", "Dramaturgy, software development"]],
-        [["2021–22", "Aug–May"], ["Lago Libidinal / Scale Travels", "Jonathan Saldanha"], ["Index Festival", "Scale Travels collaboration programme, INL & gnration, Braga (PT)"], ["Sound design & software development", "Software development, 3D modelling and video creation"]],
+        [["2021–22", "Aug–May"], ["Lago Libidinal / Scale Travels", "Jonathan Saldanha"], ["Index Festival", "Scale Travels, INL & gnration, Braga (PT)"], ["Sound design & software development", "Software development, 3D modelling and video creation"]],
         ["2021–22", ["Lago Libidinal", "Jonathan Saldanha"], ["SOOPA", "Porto (PT)"], ["Research", "Dramaturgy, software development"]],
         ["2021", ["Lithium Faust", "Jonathan Saldanha"], ["TMP", "Porto (PT)"], ["Sound design", "Multichannel sound design for a stage piece"]],
-        ["2021", ["Uber Alles", "Carlos Mesquita"], ["BoCA Biennial", "MAAT, Lisboa (PT)"], ["Sound design", "Sound composition, live performance"]],
-        ["2020", ["Mercúrio Vermelho", "Jonathan Saldanha"], ["TMP", "Porto (PT)"], ["Sound design", "Script transcription, artificial voice-over modelling, mixing on location"]]
+        ["2021", ["Uber Alles", "Carlos Mesquita"], ["BoCA Biennial", "MAAT, Lisboa (PT)"], ["Sound design", "OST"]],
+        ["2020", ["Mercúrio Vermelho", "Jonathan Saldanha"], ["TMP", "Porto (PT)"], ["Sound design", "Script transcription, artificial voice-over modelling"]]
       ]
     },
     {
       heading: "Exhibitions and commissions",
       rows: [
-        [["2026", "Apr–May"], ["RedSkyFalls", "Alexandre Estrela"], ["Venice Biennale", "61st International Art Exhibition, Venice (IT)"], ["AV installation", "Multichannel audio and video implementation"]],
+        [["2026", "Apr–May"], ["RedSkyFalls", "Alexandre Estrela"], ["Venice Biennale", "61st International Art Exhibition, Venice (IT)"], ["AV installation", "Multichannel AV implementation"]],
         [["2023", "Dec"], ["Work", "Co-creation, Diogo Tudela ++"], ["Fundação de Serralves", "Porto (PT)"], ["Co-author", "Sound piece. Created by Diogo Tudela with Dinis Duarte, Juan Toboso, Marcelo Reis, Maria Coutinho, Ricardo Jacinto"]],
         ["2022", ["Waters’ Witness", "Tarek Atoui"], ["Fundação de Serralves", "Porto (PT)"], ["Commission", "Activation of the exhibition, performed live with Mariana Sardon"]],
         ["2022", ["W&T Soundsystem", "Co-creation with Sérgio Coutinho"], ["Festival Walk&Talk", "São Miguel, Azores (PT)"], ["Commission / engineering", "Custom sound system: design, build and implementation"]],
-        ["2020", ["Untitled", "Berru"], ["Artworks — No Entulho", "Residency, Porto (PT)"], ["Co-author", "Dramaturgy, sound consultancy, electroacoustic instrument design and live performance"]]
+        ["2020", ["Untitled", "Berru"], ["Artworks — No Entulho", "Residency, Porto (PT)"], ["Co-author", "Dramaturgy, sound consultancy, electroacoustic instrument design"]]
       ]
     },
     {
@@ -206,8 +249,8 @@ const SITE = {
       rows: [
         [["2023", "Feb"], ["Permafrost", "Creation, with Diogo Oliveira"], ["Escola das Artes, UCP", "Porto (PT)"], ["Live AV", "AV installation, live show"]],
         ["2022", ["C-Pentane", "Creation"], ["Berliner Festspiele, MaerzMusik", "Silent Green, Berlin (DE)"], ["Commission", "Sound piece, live presentation"]],
-        [["2022", "Oct"], ["Adamastora", "Creation, with Mauro Ventura"], ["Fabbrica del Vapore", "Milan (IT)"], ["Sound composition", "Programmed by Hyper Objects. AV installation, live performance"]],
-        [["2022", "Aug"], ["Permafrost", "Creation, with Diogo Oliveira"], ["PAF", "Saint-Erme (FR)"], ["Show, lecture", "PAF Summer School programme. AV installation, live performance"]],
+        [["2022", "Oct"], ["Adamastora", "Creation, with Mauro Ventura"], ["Fabbrica del Vapore", "Milan (IT)"], ["OST", "Programmed by Hyper Objects. AV installation"]],
+        [["2022", "Aug"], ["Permafrost", "Creation, with Diogo Oliveira"], ["PAF", "Saint-Erme (FR)"], ["Show, lecture", "PAF Summer School programme. AV installation"]],
         ["2019", ["Máxima Intrínseca", "Co-creation with Mariana Vilanova"], ["Planetário do Porto", "Porto (PT)"], ["Live AV", "Live show"]]
       ]
     }
@@ -221,6 +264,6 @@ const SITE = {
   /*             for the rest a web address. "" = shown, not linked         */
   /*   note    : optional short line under the details                      */
   contact: [
-    { channel: "Email",   value: "name@example.com", link: "name@example.com", note: "" }   // placeholder: replace with the pang address
+    { channel: "Email",   value: "pang@email.com", link: "pang@email.com", note: "" }
   ]
 };
