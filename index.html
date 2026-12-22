@@ -68,6 +68,7 @@ const PAGE = {
             format: "Format", label: "Label", year: "Year", premiere: "Premiere" },
   pageLink: "Project page",
   creditsHeading: "Credits",
+  imagePlaceholder: true,        // projects without images show an empty frame under the text. false = nothing
   presentationsHeading: "Presentations",
   discogsLink: "Discogs",
 
@@ -153,16 +154,24 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
 .entry .links{grid-column:1 / -1;margin-top:1.4em;display:flex;gap:16px}
 .entry{align-items:start}
 .entry dl{align-content:start}
-.entry dl.basics{grid-column:1 / span 3}
-.entry .side-col{grid-column:1 / span 3;margin-top:1.6em}
+.entry dl.basics{display:grid}
+.entry .side-col{margin-top:1.6em}
 .entry .side-col dl{grid-column:auto;display:grid;grid-template-columns:max-content 1fr;gap:0 24px}
 .entry .side-col dd{white-space:nowrap}
 .entry dl.basics,.entry .side-col dl{grid-template-columns:17em minmax(0,1fr)}
 .entry dt{white-space:nowrap}   /* one label width: every value starts at the same point */
 .entry .pres{margin-top:1.6em}
-.entry .etext{grid-column:4 / span 3;grid-row:1 / span 2;max-width:62ch}
+.entry .lcol{grid-column:1 / span 3}
+.entry .rcol{grid-column:4 / span 3}
+.entry .etext{max-width:62ch}
 .entry .etext p+p{margin-top:calc(var(--info-size) * var(--info-lh))}
-.entry .thumbs{grid-column:3 / -1;margin-top:1.6em;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.entry .eimg{margin-top:1.8em}
+.entry .etext + .eimg{margin-top:1.8em}
+.entry .eimg:first-child{margin-top:0}
+.entry .big{aspect-ratio:3/2}
+.entry .big img{width:100%;height:100%;object-fit:cover;display:block}
+.entry .big.empty{box-shadow:inset 0 0 0 1px var(--rule)}
+.entry .thumbs{margin-top:8px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .entry .thumbs button{padding:0;aspect-ratio:1/1;overflow:hidden}
 .entry .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 
@@ -185,7 +194,8 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
   .c-mail{grid-column:3 / span 2;margin-top:2.4em}
   .d-body{grid-column:2 / -1}
   .row,.entry{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .entry dl.basics,.entry .side-col,.entry .etext,.entry .thumbs{grid-column:1 / -1;grid-row:auto;margin-top:1.6em}
+  .entry .lcol,.entry .rcol{grid-column:1 / -1;margin-top:1.6em}
+  .entry .lcol{margin-top:0}
   .entry .side-col dd{white-space:normal}
   .entry dl.basics{margin-top:0}
   .row .c12{grid-column:auto}
@@ -421,12 +431,12 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
         });
       },
       entry: function(it){
-        var e = el('div', 'entry'), dl = el('dl', 'basics');
+        var e = el('div', 'entry'), lc = el('div', 'lcol'), dl = el('dl', 'basics');   // left: details, credits, presentations
         ['title', 'artist', 'client', 'brand', 'role', 'format', 'label', 'year', 'premiere'].forEach(function(k){
           if (!it[k]) return;
           dl.appendChild(el('dt', null, L[k])); dl.appendChild(el('dd', null, it[k]));
         });
-        e.appendChild(dl);
+        lc.appendChild(dl); e.appendChild(lc);
         // the full view of a project: credits and presentations, then the text
         function lines(cls, head, list){
           if (!(list || []).length) return null;
@@ -438,23 +448,34 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
         var side = el('div', 'side-col');
         var cr = lines('credits', C.creditsHeading || 'Credits', it.credits); if (cr) side.appendChild(cr);
         var pr = lines('pres', C.presentationsHeading || 'Presentations', it.presentations); if (pr) side.appendChild(pr);
-        if (side.children.length) e.appendChild(side);
+        if (side.children.length) lc.appendChild(side);
+        var rc = el('div', 'rcol');   // right: the text, then the images
         if ((it.text || []).length) {
           var tx = el('div', 'etext');
           it.text.forEach(function(t){ var p = el('p'); p.innerHTML = t; tx.appendChild(p); });
-          e.appendChild(tx);
+          rc.appendChild(tx);
         }
-        if ((it.images || []).length > 1) {
-          var g = el('div', 'thumbs');
-          it.images.forEach(function(src){ var b = el('button'); b.type = 'button'; var im = new Image(); im.src = root + src; im.alt = ''; b.appendChild(im); b.addEventListener('click', function(){ setPic(root + src); }); g.appendChild(b); });
-          e.appendChild(g);
+        // images: under the text, at its width; the first large, the rest as small squares that swap in
+        if (it.kind === 'project' && it.id && ((it.images || []).length || C.imagePlaceholder)) {
+          var ib = el('div', 'eimg'), big = el('div', 'big'), bi = new Image();
+          bi.alt = ''; big.appendChild(bi); ib.appendChild(big);
+          if ((it.images || []).length) {
+            bi.src = root + it.images[0];
+            if (it.images.length > 1) {
+              var g = el('div', 'thumbs');
+              it.images.forEach(function(src){ var b = el('button'); b.type = 'button'; var im = new Image(); im.src = root + src; im.alt = ''; b.appendChild(im); b.addEventListener('click', function(){ bi.src = root + src; }); g.appendChild(b); });
+              ib.appendChild(g);
+            }
+          } else { bi.remove(); big.classList.add('empty'); }
+          rc.appendChild(ib);
         }
+        if (rc.children.length) e.appendChild(rc);
         var ls = el('p', 'links');
         if (it.link) ls.appendChild(link(C.pageLink + ' →', it.link));
         if (it.discogs) ls.appendChild(link(C.discogsLink + ' ↗', it.discogs));
         if (ls.children.length) e.appendChild(ls);
         body.appendChild(e);
-        setPic(it.img ? root + it.img : '');
+        if (it.kind !== 'project' || !it.id) setPic(it.img ? root + it.img : '');   // releases: the cover in the first column
       }
     };
 
