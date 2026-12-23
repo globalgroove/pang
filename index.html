@@ -162,10 +162,21 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
 .entry dt{white-space:nowrap}   /* one label width: every value starts at the same point */
 .entry .pres{margin-top:1.6em}
 .entry .lcol{grid-column:1 / span 3}
-.entry .rcol{grid-column:4 / span 3}
 .entry .etext{max-width:62ch}
 .entry .etext p+p{margin-top:calc(var(--info-size) * var(--info-lh))}
-.entry .eimg{grid-column:7}   /* the images: the column furthest right, under the email */
+.entry .lcol,.entry .rcol,.entry .eimg{grid-row:1}
+.entry .rcol{grid-column:4 / span 3;padding-right:calc(100% / 6 + 4px)}   /* the text stops half a column early... */
+.entry .eimg{grid-column:6 / span 2;margin-left:calc(25% + 6px)}   /* ...so the images get a column and a half, flush right */
+.entry .big.has{cursor:zoom-in}
+.entry[hidden]{display:none}
+/* the viewer: the image takes the display area, on the same grid; Esc or Close returns to the entry */
+.viewer{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 24px;height:100%}
+.viewer .vimg{grid-column:1 / span 6;min-height:0;height:100%;cursor:pointer}
+.viewer .vimg img{display:block;width:100%;height:100%;object-fit:contain;object-position:left top}
+.viewer .vmeta{grid-column:7}
+.viewer .vmeta .n{margin-bottom:.9em}
+.viewer .vmeta button{display:block;opacity:.55}
+.viewer .vmeta button:hover{opacity:1}
 .entry .big{aspect-ratio:3/2}
 .entry .big img{width:100%;height:100%;object-fit:cover;display:block}
 .entry .big.contain{aspect-ratio:auto}   /* posters: the whole image, at its own proportion */
@@ -194,7 +205,8 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
   .c-mail{grid-column:3 / span 2;margin-top:2.4em}
   .d-body{grid-column:2 / -1}
   .row,.entry{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .entry .lcol,.entry .rcol,.entry .eimg{grid-column:1 / -1;margin-top:1.6em}
+  .entry .lcol,.entry .rcol,.entry .eimg{grid-column:1 / -1;grid-row:auto;margin-top:1.6em;margin-left:0;padding-right:0}
+  .viewer .vimg{grid-column:1 / -1;height:auto} .viewer .vimg img{height:auto} .viewer .vmeta{grid-column:1 / -1;margin-top:1em}
   .entry .lcol{margin-top:0}
   .entry .eimg{grid-column:1 / span 1}
   .entry .side-col dd{white-space:normal}
@@ -464,10 +476,12 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
           var big = el('div', 'big' + (it.imageFit === 'contain' ? ' contain' : '')), bi = new Image();
           bi.alt = ''; big.appendChild(bi); ib.appendChild(big);
           if ((it.images || []).length) {
-            bi.src = root + it.images[0];
+            var shown = 0;
+            bi.src = root + it.images[0]; big.classList.add('has');
+            big.addEventListener('click', function(){ viewer(e, it.images, shown); });
             if (it.images.length > 1) {
               var g = el('div', 'thumbs');
-              it.images.forEach(function(src){ var b = el('button'); b.type = 'button'; var im = new Image(); im.src = root + src; im.alt = ''; b.appendChild(im); b.addEventListener('click', function(){ bi.src = root + src; }); g.appendChild(b); });
+              it.images.forEach(function(src, i){ var b = el('button'); b.type = 'button'; var im = new Image(); im.src = root + src; im.alt = ''; b.appendChild(im); b.addEventListener('click', function(){ bi.src = root + src; shown = i; }); g.appendChild(b); });
               ib.appendChild(g);
             }
           } else { bi.remove(); big.classList.add('empty'); }
@@ -497,17 +511,40 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
       wallBtns.forEach(function(w){ w.b.setAttribute('aria-pressed', w.it === it ? 'true' : 'false'); });
     }
     function open(k, it){
-      body.textContent = ''; setPic(''); disp.scrollTop = 0;
+      viewing = null; body.textContent = ''; setPic(''); disp.scrollTop = 0;
       views[k](it);
       disp.hidden = false; current = k === 'entry' ? it : k; mark(k, it);
       try { history.replaceState(null, '', k === 'entry' ? location.pathname + (it && it.id ? '#' + it.id : '') : '#' + k); } catch (e) {}
       if (narrow.matches) disp.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    // the viewer: one image at a time, as large as the display area allows
+    var viewing = null;
+    function viewer(entryEl, imgs, i){
+      var v = el('div', 'viewer'), w = el('div', 'vimg'), im = new Image(), m = el('div', 'vmeta'), n = el('p', 'n');
+      im.alt = ''; w.appendChild(im); v.appendChild(w);
+      function btn(t, f){ var b = el('button', null, t); b.type = 'button'; b.addEventListener('click', f); m.appendChild(b); }
+      m.appendChild(n);
+      if (imgs.length > 1) { btn('Previous', function(){ go(-1); }); btn('Next', function(){ go(1); }); }
+      btn('Close', unview);
+      v.appendChild(m);
+      function show(){ im.src = root + imgs[i]; n.textContent = (i + 1) + ' / ' + imgs.length; }
+      function go(d){ i = (i + d + imgs.length) % imgs.length; show(); }
+      w.addEventListener('click', function(){ imgs.length > 1 ? go(1) : unview(); });
+      function fit(){ v.style.height = narrow.matches ? 'auto' : disp.clientHeight + 'px'; }
+      entryEl.hidden = true; body.appendChild(v); disp.scrollTop = 0; fit(); show();
+      viewing = { v: v, e: entryEl, go: go, fit: fit };
+    }
+    function unview(){ if (!viewing) return; viewing.v.remove(); viewing.e.hidden = false; viewing = null; }
+    window.addEventListener('resize', function(){ if (viewing) viewing.fit(); });
     function close(){
+      viewing = null;
       body.textContent = ''; setPic(''); disp.hidden = true; current = null; mark(null, null);
       try { history.replaceState(null, '', location.pathname); } catch (e) {}
     }
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && current) close(); });
+    document.addEventListener('keydown', function(e){
+      if (viewing) { if (e.key === 'Escape') unview(); else if (e.key === 'ArrowRight') viewing.go(1); else if (e.key === 'ArrowLeft') viewing.go(-1); return; }
+      if (e.key === 'Escape' && current) close();
+    });
 
     // ---- bottom: fields, and the wall of every title (alphabetical); each opens its details ----
     $('fields').textContent = C.fields || '';
