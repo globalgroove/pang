@@ -130,7 +130,8 @@ const SITE = {
         ["Lighting design", "Letícia Skrycky"],
         ["Multichannel sound system", "José Arantes"],
         ["Production", "SOOPA"],
-        ["Co-production", ["Teatro Municipal do Porto", "Centro Cultural de Belém"]]
+        ["Co-production", ["Teatro Municipal do Porto", "Centro Cultural de Belém"]],
+        ["Photo", "Pedro Sardinha, Sofia Melo"]
       ],
       presentations: [
         ["Jun 2022", "Rivoli, Porto (PT), premiere"],
@@ -142,8 +143,8 @@ const SITE = {
         "The lake runs as a network. Data on lithium extraction and financial markets is processed by a fungus-inspired model, and its state drives the light, sound and colour acting on the audience.",
         "Work covers sound design, software development and dramaturgy. For Scale Travels, at INL and gnration, it extended to 3D modelling and video. Sound is diffused through a multichannel system around the room."
       ],
-      images: [],
-      image: "",
+      images: ["work/lago-libidinal/imgs/01.jpg", "work/lago-libidinal/imgs/02.jpg", "work/lago-libidinal/imgs/03.jpg", "work/lago-libidinal/imgs/04.jpg", "work/lago-libidinal/imgs/05.jpg"],   // 01–02 Pedro Sardinha, 03–04 Sofia Melo, 05 behind the scenes
+      image: "work/lago-libidinal/imgs/01.jpg",
       keywords: "scale travels index ccb rivoli soopa"
     },
     {
