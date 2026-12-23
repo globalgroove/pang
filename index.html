@@ -101,7 +101,7 @@ body.sheet::before{content:none;display:none}   /* no black bar on the sheet */
 
 /* ---- top ---- */
 .top{flex:none;align-items:start}
-.c-line{grid-column:1}
+.c-line{grid-column:1;cursor:pointer}
 .c-intro{grid-column:2 / span 3;max-width:62ch}
 .c-intro p+p{margin-top:calc(var(--info-size) * var(--info-lh))}
 .c-svc{grid-column:5 / span 2}
@@ -283,6 +283,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
 
     // ---- top ----
     $('line').textContent = C.line || '';
+    $('line').addEventListener('click', function(){ if (current) close(); });   // "pang": back to the clean landing, like Esc
     (C.intro || []).forEach(function(t){ var p = el('p'); p.innerHTML = t; $('intro').appendChild(p); });
     $('svc-hd').textContent = C.servicesHeading || '';
     (C.services || []).forEach(function(s){ $('svc').appendChild(el('li', null, s)); });
