@@ -131,10 +131,21 @@ const SITE = {
     },
     {
       title: "Mercúrio Vermelho", artist: "Jonathan Saldanha", role: "Sound design", format: "Stage", year: "2020",
-      premiere: "",
+      premiere: "TMP, Porto (PT)",
       link: "",
-      image: "",
+      id: "mercurio-vermelho",
+      images: ["work/mercurio-vermelho/imgs/01.jpg"],
+      image: "work/mercurio-vermelho/imgs/01.jpg",
       keywords: "tmp voice"
+    },
+    {
+      title: "Waters’ Witness", artist: "Tarek Atoui", role: "Commission", format: "Exhibition", year: "2022",
+      premiere: "Fundação de Serralves, Porto (PT)",
+      link: "",
+      id: "waters-witness",
+      images: ["work/waters-witness/imgs/01.jpg"],
+      image: "work/waters-witness/imgs/01.jpg",
+      keywords: "tarek atoui serralves mariana sardon activation"
     },
     {
       title: "Work", artist: "Diogo Tudela ++", role: "Co-author", format: "Sound piece", year: "2023",
