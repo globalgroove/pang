@@ -158,8 +158,27 @@ const SITE = {
     },
     {
       title: "Lithium Faust", artist: "Jonathan Saldanha", role: "Sound design", format: "Stage", year: "2021",
-      premiere: "",
+      premiere: "Teatro Campo Alegre, Porto (PT)",
       link: "",
+      id: "lithium-faust",
+      credits: [
+        ["Direction", "Jonathan Saldanha"],
+        ["Lighting design", "Letícia Skrycky"],
+        ["Sound design", ["José Arantes", "Francisco Antão"]],
+        ["3D image", "AALTAR System"],
+        ["Additional dramaturgy", "Catarina Miranda"],
+        ["Production", "SOOPA"],
+        ["Co-production", "Teatro Municipal do Porto"]
+      ],
+      presentations: [
+        ["Jun 2021", "Teatro Campo Alegre, Porto (PT)"]
+      ],
+      text: [
+        "A stage piece by Jonathan Saldanha with no performers. The black box is the protagonist: a mechanism that runs light, multichannel sound and smoke, and sets the normally hidden stage machinery in motion.",
+        "The structure draws on satellite constellations and vertical architectures. The stage works as one organism, and perception is split between its moving parts.",
+        "Work covers multichannel sound design for the piece, alongside José Arantes."
+      ],
+      images: [],
       image: "",
       keywords: "tmp"
     },
