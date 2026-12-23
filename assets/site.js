@@ -119,8 +119,30 @@ const SITE = {
     },
     {
       title: "Lago Libidinal", artist: "Jonathan Saldanha", role: "Sound design, Software Dev", format: "Stage", year: "2022",
-      premiere: "",
+      premiere: "Rivoli, Teatro Municipal do Porto (PT)",
       link: "",
+      id: "lago-libidinal",
+      credits: [
+        ["Direction, music", "Jonathan Saldanha"],
+        ["Dramaturgy", ["Catarina Miranda, Lendl Barcelos", "Francisco Antão, Letícia Skrycky", "Jonathan Saldanha"]],
+        ["Choreography direction", "Catarina Miranda"],
+        ["System architecture", "Francisco Antão"],
+        ["Lighting design", "Letícia Skrycky"],
+        ["Multichannel sound system", "José Arantes"],
+        ["Production", "SOOPA"],
+        ["Co-production", ["Teatro Municipal do Porto", "Centro Cultural de Belém"]]
+      ],
+      presentations: [
+        ["Jun 2022", "Rivoli, Porto (PT), premiere"],
+        ["Jul 2022", "CCB, Lisboa (PT)"],
+        ["Aug 2021–May 2022", "Index Festival, Scale Travels, INL & gnration, Braga (PT)"]
+      ],
+      text: [
+        "A stage installation and concert by Jonathan Saldanha. The stage is a vivarium for humans and sound, built around the fluorescent surface of a toxic lake inhabited by microscopic systems: bacteria, fungi, interdependent networks.",
+        "The lake runs as a network. Data on lithium extraction and financial markets is processed by a fungus-inspired model, and its state drives the light, sound and colour acting on the audience.",
+        "Work covers the sound design, the software behind the network and part of the dramaturgy. Sound is diffused through a multichannel system around the room."
+      ],
+      images: [],
       image: "",
       keywords: "scale travels index ccb rivoli soopa"
     },
