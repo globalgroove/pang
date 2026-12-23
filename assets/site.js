@@ -59,7 +59,8 @@ const SITE = {
         ["Dramaturgical support", "Bibi Dória"],
         ["Production", ["Bactéria Associação Cultural", "parasites projects"]],
         ["Co-production", ["DDD – Festival Dias da Dança", "PACT Zollverein"]],
-        ["Duration", "60 min"]
+        ["Duration", "60 min"],
+        ["Photo", "Dinis Santos"]
       ],
       presentations: [
         ["May 2026", "Radial System, Berlin (DE), premiere"],
@@ -72,7 +73,7 @@ const SITE = {
         "Copper props on stage act as resonating bodies, driven by the sound system. Three dubplates were composed, mixed and mastered for the piece and enter the stage as objects.",
         "The sound is performed live. Material is triggered and moved through the speaker system in response to the performer's movement, so the position and density of the sound follow the choreography as it unfolds."
       ],
-      images: [],                        // e.g. ["work/agora-baixou-o-sol/imgs/01.jpg", "..."]: the first is the main one
+      images: ["work/agora-baixou-o-sol/imgs/01.jpg"],   // the first is the main one; add more and they show as thumbnails
       image: "work/agora-baixou-o-sol/imgs/cover.jpg",
       keywords: "agora solo ddd radial teatro bairro alto"
     },
@@ -97,7 +98,8 @@ const SITE = {
         "RedSkyFalls is Alexandre Estrela's installation for the Portugal Pavilion at the 61st Venice Biennale. It works as a cybernetic system that reacts in real time, through sound and image, to seismic activity around the planet.",
         "Implementation of the multichannel AV systems in the pavilion, during the installation period from April to May 2026."
       ],
-      images: [],
+      images: ["work/redskyfalls/imgs/01.jpg"],
+      imageFit: "contain",               // a poster: shown whole, not cropped to the frame
       image: "work/redskyfalls/imgs/cover.jpg",
       keywords: "red sky falls venice biennale portugal pavilion fondaco marcello"
     },
@@ -117,30 +119,106 @@ const SITE = {
     },
     {
       title: "Lago Libidinal", artist: "Jonathan Saldanha", role: "Sound design, Software Dev", format: "Stage", year: "2022",
-      premiere: "",
+      premiere: "Rivoli, Teatro Municipal do Porto (PT)",
       link: "",
-      image: "",
+      id: "lago-libidinal",
+      credits: [
+        ["Direction, music", "Jonathan Saldanha"],
+        ["Dramaturgy", ["Catarina Miranda, Lendl Barcelos", "Francisco Antão, Letícia Skrycky", "Jonathan Saldanha"]],
+        ["Choreography direction", "Catarina Miranda"],
+        ["Sound design, software development", "Francisco Antão"],
+        ["Lighting design", "Letícia Skrycky"],
+        ["Multichannel sound system", "José Arantes"],
+        ["Production", "SOOPA"],
+        ["Co-production", ["Teatro Municipal do Porto", "Centro Cultural de Belém"]],
+        ["Photo", "Pedro Sardinha, Sara Sofia de Melo"]
+      ],
+      presentations: [
+        ["Jun 2022", "Rivoli, Porto (PT), premiere"],
+        ["Jul 2022", "CCB, Lisboa (PT)"],
+        ["Aug 2021–May 2022", "Index Festival, Scale Travels, INL & gnration, Braga (PT)"]
+      ],
+      text: [
+        "A stage installation and concert by Jonathan Saldanha. The stage is a vivarium for humans and sound, built around the fluorescent surface of a toxic lake inhabited by microscopic systems: bacteria, fungi, interdependent networks.",
+        "The lake runs as a network. Data on lithium extraction and financial markets is processed by a fungus-inspired model, and its state drives the light, sound and colour acting on the audience.",
+        "Work covers sound design, software development and dramaturgy. For Scale Travels, at INL and gnration, it extended to 3D modelling and video. Sound is diffused through a multichannel system around the room."
+      ],
+      images: ["work/lago-libidinal/imgs/01.jpg", "work/lago-libidinal/imgs/02.jpg", "work/lago-libidinal/imgs/03.jpg", "work/lago-libidinal/imgs/04.jpg", "work/lago-libidinal/imgs/05.jpg"],   // 01–02 Pedro Sardinha, 03–04 Sara Sofia de Melo, 05 behind the scenes
+      image: "work/lago-libidinal/imgs/01.jpg",
       keywords: "scale travels index ccb rivoli soopa"
     },
     {
-      title: "Lithium Faust", artist: "Jonathan Saldanha", role: "Sound design", format: "Stage", year: "2021",
-      premiere: "",
+      title: "Waters’ Witness", artist: "Tarek Atoui", role: "Commission", format: "Exhibition", year: "2022",
+      premiere: "Fundação de Serralves, Porto (PT)",
       link: "",
+      id: "waters-witness",
+      images: ["work/waters-witness/imgs/01.jpg"],
+      image: "work/waters-witness/imgs/01.jpg",
+      keywords: "tarek atoui serralves mariana sardon activation"
+    },
+    {
+      title: "Lithium Faust", artist: "Jonathan Saldanha", role: "Sound design", format: "Stage", year: "2021",
+      premiere: "Teatro Campo Alegre, Porto (PT)",
+      link: "",
+      id: "lithium-faust",
+      credits: [
+        ["Direction", "Jonathan Saldanha"],
+        ["Lighting design", "Letícia Skrycky"],
+        ["Sound design", ["José Arantes", "Francisco Antão"]],
+        ["3D image", "AALTAR System"],
+        ["Additional dramaturgy", "Catarina Miranda"],
+        ["Production", "SOOPA"],
+        ["Co-production", "Teatro Municipal do Porto"]
+      ],
+      presentations: [
+        ["Jun 2021", "Teatro Campo Alegre, Porto (PT)"]
+      ],
+      text: [
+        "A stage piece by Jonathan Saldanha with no performers. The black box is the protagonist: a mechanism that runs light, multichannel sound and smoke, and sets the normally hidden stage machinery in motion.",
+        "The structure draws on satellite constellations and vertical architectures. The stage works as one organism, and perception is split between its moving parts.",
+        "Work covers multichannel sound design for the piece, alongside José Arantes."
+      ],
+      images: [],
       image: "",
       keywords: "tmp"
     },
     {
-      title: "Mercúrio Vermelho", artist: "Jonathan Saldanha", role: "Sound design", format: "Stage", year: "2020",
-      premiere: "",
+      title: "Mercúrio Vermelho", artist: "Jonathan Saldanha", role: "Sound design", format: "AV installation", year: "2020",
+      premiere: "Rivoli, Teatro Municipal do Porto (PT)",
       link: "",
-      image: "",
-      keywords: "tmp voice"
+      id: "mercurio-vermelho",
+      credits: [
+        ["Direction, music, dramaturgy", "Jonathan Saldanha"],
+        ["Dramaturgy, text", "Godofredo Pereira"],
+        ["Oracle", "Biga Yut"],
+        ["Camera", "Mantas Kvedaravicius"],
+        ["Lighting design", "Letícia Skrycky"],
+        ["CGI", "AALTAR System"],
+        ["Spatial dramaturgy", "Catarina Miranda"],
+        ["Sound design", ["José Arantes", "Francisco Antão"]],
+        ["Production", "SOOPA"],
+        ["Co-production", "Teatro Municipal do Porto"]
+      ],
+      presentations: [
+        ["Dec 2020", "Rivoli, Porto (PT), premiere"]
+      ],
+      text: [
+        "An oracular monodrama by Jonathan Saldanha, filmed in Kampala during the 2020 lockdown. A synthetic voice speaks a monologue from an LED wall, as a figure that witnesses the extraction of precious metals.",
+        "Robotic lights, a CGI landscape and a multichannel sound system mix fact, myth and conspiracy theory into a forensic reconstruction of a red mercury deal. The script was written with Godofredo Pereira.",
+        "Work covers the synthetic voice, from the transcription of the script to the modelling of the artificial voice-over, and additional sound design."
+      ],
+      video: "https://player.vimeo.com/video/502383856?h=b9cc570476",   // opens in the viewer, after the images
+      images: ["work/mercurio-vermelho/imgs/01.jpg", "work/mercurio-vermelho/imgs/02.jpg"],   // 02: behind the scenes, the oracle rig
+      image: "work/mercurio-vermelho/imgs/01.jpg",
+      keywords: "tmp voice rivoli kampala red mercury"
     },
     {
       title: "Work", artist: "Diogo Tudela ++", role: "Co-author", format: "Sound piece", year: "2023",
-      premiere: "",
+      premiere: "Fundação de Serralves, Porto (PT)",
       link: "",
-      image: "",
+      id: "work-diogo-tudela",
+      images: ["work/work/imgs/01.jpg"],
+      image: "work/work/imgs/01.jpg",
       keywords: "serralves"
     },
     {
@@ -174,6 +252,8 @@ const SITE = {
       title: "Fora de Jogo SS23", client: "Fora de Jogo", brand: "ModaLisboa", role: "Sound commission", format: "Fashion show", year: "2023",
       premiere: "",
       link: "",
+      id: "fora-de-jogo-ss23",
+      video: "https://www.youtube-nocookie.com/embed/UodpmmxJxmo",
       image: "",
       keywords: "moda lisboa fashion runway"
     },
