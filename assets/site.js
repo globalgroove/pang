@@ -126,7 +126,7 @@ const SITE = {
         ["Direction, music", "Jonathan Saldanha"],
         ["Dramaturgy", ["Catarina Miranda, Lendl Barcelos", "Francisco Antão, Letícia Skrycky", "Jonathan Saldanha"]],
         ["Choreography direction", "Catarina Miranda"],
-        ["System architecture", "Francisco Antão"],
+        ["Sound design, software development", "Francisco Antão"],
         ["Lighting design", "Letícia Skrycky"],
         ["Multichannel sound system", "José Arantes"],
         ["Production", "SOOPA"],
@@ -140,7 +140,7 @@ const SITE = {
       text: [
         "A stage installation and concert by Jonathan Saldanha. The stage is a vivarium for humans and sound, built around the fluorescent surface of a toxic lake inhabited by microscopic systems: bacteria, fungi, interdependent networks.",
         "The lake runs as a network. Data on lithium extraction and financial markets is processed by a fungus-inspired model, and its state drives the light, sound and colour acting on the audience.",
-        "Work covers the sound design, the software behind the network and part of the dramaturgy. Sound is diffused through a multichannel system around the room."
+        "Work covers sound design, software development and dramaturgy. For Scale Travels, at INL and gnration, it extended to 3D modelling and video. Sound is diffused through a multichannel system around the room."
       ],
       images: [],
       image: "",
