@@ -364,7 +364,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
     // every title on the site, as one kind of item
     var items = [];
     (S.projects || []).forEach(function(p){ items.push({ kind:'project', id:p.id, title:p.title, artist:p.artist, role:p.role, format:p.format, year:p.year, premiere:p.premiere, link:p.link, img:(p.images || [])[0] || p.image, credits:p.credits, presentations:p.presentations, text:p.text, images:p.images, imageFit:p.imageFit, video:p.video }); });
-    (S.commercial || []).forEach(function(p){ items.push({ kind:'commercial', title:p.title, client:p.client, brand:p.brand, role:p.role, format:p.format, year:p.year, link:p.link, img:p.image }); });
+    (S.commercial || []).forEach(function(p){ items.push({ kind:'commercial', title:p.title, client:p.client, brand:p.brand, role:p.role, format:p.format, year:p.year, link:p.link, img:p.image, id:p.id, premiere:p.premiere, credits:p.credits, presentations:p.presentations, text:p.text, images:p.images, imageFit:p.imageFit, video:p.video }); });
     (S.releases || []).forEach(function(r){ items.push({ kind:'release', title:r.title, artist:r.artist, role:r.role, format:r.format, label:r.label, year:r.year, img:r.cover, discogs:r.discogs || S.discogs }); });
 
     function workList(list){
@@ -479,7 +479,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
         }
         // images: in the column furthest right; the first one framed, the rest as small squares that swap in
         var ib = null;
-        if (it.kind === 'project' && it.id && ((it.images || []).length || C.imagePlaceholder)) {
+        if ((it.kind === 'project' || it.kind === 'commercial') && it.id && ((it.images || []).length || it.video || C.imagePlaceholder)) {
           ib = el('div', 'eimg');
           var big = el('div', 'big' + (it.imageFit === 'contain' ? ' contain' : '')), bi = new Image();
           bi.alt = ''; big.appendChild(bi); ib.appendChild(big);
@@ -502,6 +502,12 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
               ib.appendChild(g);
             }
             if (it.video) { var vb2 = el('button', 'vid', 'Video →'); vb2.type = 'button'; vb2.addEventListener('click', function(){ viewer(e, all, all.length - 1); }); ib.appendChild(vb2); }
+          } else if (it.video) {   // a video and no pictures: its still in the frame, the player in the viewer
+            var yt = /youtube(?:-nocookie)?\.com\/embed\/([\w-]+)/.exec(it.video);
+            bi.onerror = function(){ bi.remove(); big.classList.add('empty'); };   // no still: the empty frame
+            if (yt) bi.src = 'https://i.ytimg.com/vi/' + yt[1] + '/hqdefault.jpg'; else { bi.remove(); big.classList.add('empty'); }
+            big.classList.add('has'); big.addEventListener('click', function(){ viewer(e, ['video:' + it.video], 0); });
+            var vb3 = el('button', 'vid', 'Video →'); vb3.type = 'button'; vb3.addEventListener('click', function(){ viewer(e, ['video:' + it.video], 0); }); ib.appendChild(vb3);
           } else { bi.remove(); big.classList.add('empty'); }
           ib.dataset.place = 'right';
         }

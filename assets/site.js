@@ -252,6 +252,8 @@ const SITE = {
       title: "Fora de Jogo SS23", client: "Fora de Jogo", brand: "ModaLisboa", role: "Sound commission", format: "Fashion show", year: "2023",
       premiere: "",
       link: "",
+      id: "fora-de-jogo-ss23",
+      video: "https://www.youtube-nocookie.com/embed/UodpmmxJxmo",
       image: "",
       keywords: "moda lisboa fashion runway"
     },
