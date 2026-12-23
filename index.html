@@ -73,7 +73,7 @@ const PAGE = {
   discogsLink: "Discogs",
 
   /* ---- BOTTOM ----------------------------------------------------------- */
-  fields: "Fields: contemporary dance, theatre, exhibitions, music releases, fashion, film and video."
+  fields: "",                    // a line above the wall of titles. "" = none
 };
 </script>
 <!-- ===================== END OF CONTENT BLOCK ===================== -->
@@ -577,7 +577,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
     });
 
     // ---- bottom: fields, and the wall of every title (alphabetical); each opens its details ----
-    $('fields').textContent = C.fields || '';
+    $('fields').textContent = C.fields || ''; if (!C.fields) $('fields').hidden = true;
     var coll = (typeof Intl !== 'undefined' && Intl.Collator) ? new Intl.Collator('pt', { sensitivity: 'base' }) : null;
     items.slice().sort(function(a, b){ return coll ? coll.compare(a.title, b.title) : a.title.localeCompare(b.title); })
       .forEach(function(it){
