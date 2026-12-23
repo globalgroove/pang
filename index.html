@@ -169,6 +169,9 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
 .entry .eimg{grid-column:6 / span 2;margin-left:calc(25% + 6px)}   /* ...so the images get a column and a half, flush right */
 .entry .big.has{cursor:zoom-in}
 .entry[hidden]{display:none}
+.entry .tiles{display:flex;gap:6px;align-items:flex-start}
+.entry .tiles button{padding:0;min-width:0;flex:1 1 0;cursor:zoom-in}
+.entry .tiles img{display:block;width:100%;height:auto}
 /* the viewer: the image takes the display area, on the same grid; Esc or Close returns to the entry */
 .viewer{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 24px;height:100%}
 .viewer .vimg{grid-column:1 / span 6;min-height:0;height:100%;cursor:pointer}
@@ -485,7 +488,15 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
             if (it.video) all.push('video:' + it.video);   // the video comes after the images in the viewer
             bi.src = root + it.images[0]; big.classList.add('has');
             big.addEventListener('click', function(){ viewer(e, all, shown); });
-            if (it.images.length > 1) {
+            if (it.images.length === 2) {   // two pictures: shown side by side at their own proportions, no frame
+              big.remove(); var t = el('div', 'tiles');
+              it.images.forEach(function(src, i){
+                var b = el('button'); b.type = 'button'; var im = new Image(); im.alt = '';
+                im.onload = function(){ b.style.flex = (im.naturalWidth / im.naturalHeight) + ' 1 0'; };
+                im.src = root + src; b.appendChild(im); b.addEventListener('click', function(){ viewer(e, all, i); }); t.appendChild(b);
+              });
+              ib.appendChild(t);
+            } else if (it.images.length > 1) {
               var g = el('div', 'thumbs');
               it.images.forEach(function(src, i){ var b = el('button'); b.type = 'button'; var im = new Image(); im.src = root + src; im.alt = ''; b.appendChild(im); b.addEventListener('click', function(){ bi.src = root + src; shown = i; }); g.appendChild(b); });
               ib.appendChild(g);
