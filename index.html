@@ -395,8 +395,8 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
           .forEach(function(x){
             var it = x.it, y = it.year === last ? '' : it.year; last = it.year;
             w.appendChild(rowEl([
-              { v: y, cls: 'dim yr' }, { v: it.artist }, { v: it.title, cls: 'c12' },
-              { v: it.role, cls: 'dim opt' }, { v: it.format, cls: 'dim opt' }, { v: it.label, cls: 'dim opt' }
+              { v: y, cls: 'dim yr' }, { v: it.artist, cls: 'c12' }, { v: it.title, cls: 'c12' },
+              { v: it.role, cls: 'dim opt' }, { v: it.format, cls: 'dim opt' }
             ], it));
           });
         body.appendChild(w);
