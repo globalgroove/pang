@@ -183,13 +183,34 @@ const SITE = {
       keywords: "tmp"
     },
     {
-      title: "Mercúrio Vermelho", artist: "Jonathan Saldanha", role: "Sound design", format: "Stage", year: "2020",
-      premiere: "TMP, Porto (PT)",
+      title: "Mercúrio Vermelho", artist: "Jonathan Saldanha", role: "Sound design", format: "AV installation", year: "2020",
+      premiere: "Rivoli, Teatro Municipal do Porto (PT)",
       link: "",
       id: "mercurio-vermelho",
+      credits: [
+        ["Direction, music, dramaturgy", "Jonathan Saldanha"],
+        ["Dramaturgy, text", "Godofredo Pereira"],
+        ["Oracle", "Biga Yut"],
+        ["Camera", "Mantas Kvedaravicius"],
+        ["Lighting design", "Letícia Skrycky"],
+        ["CGI", "AALTAR System"],
+        ["Spatial dramaturgy", "Catarina Miranda"],
+        ["Sound design", ["José Arantes", "Francisco Antão"]],
+        ["Production", "SOOPA"],
+        ["Co-production", "Teatro Municipal do Porto"]
+      ],
+      presentations: [
+        ["Dec 2020", "Rivoli, Porto (PT), premiere"]
+      ],
+      text: [
+        "An oracular monodrama by Jonathan Saldanha, filmed in Kampala during the 2020 lockdown. A synthetic voice speaks a monologue from an LED wall, as a figure that witnesses the extraction of precious metals.",
+        "Robotic lights, a CGI landscape and a multichannel sound system mix fact, myth and conspiracy theory into a forensic reconstruction of a red mercury deal. The script was written with Godofredo Pereira.",
+        "Work covers the synthetic voice, from the transcription of the script to the modelling of the artificial voice-over, and additional sound design."
+      ],
+      video: "https://player.vimeo.com/video/502383856?h=b9cc570476",   // opens in the viewer, after the images
       images: ["work/mercurio-vermelho/imgs/01.jpg", "work/mercurio-vermelho/imgs/02.jpg"],   // 02: behind the scenes, the oracle rig
       image: "work/mercurio-vermelho/imgs/01.jpg",
-      keywords: "tmp voice"
+      keywords: "tmp voice rivoli kampala red mercury"
     },
     {
       title: "Work", artist: "Diogo Tudela ++", role: "Co-author", format: "Sound piece", year: "2023",

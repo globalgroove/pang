@@ -174,6 +174,11 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
 .viewer .vimg{grid-column:1 / span 6;min-height:0;height:100%;cursor:pointer}
 .viewer .vimg img{display:block;width:100%;height:100%;object-fit:contain;object-position:left top}
 .viewer .vmeta{grid-column:7}
+.viewer .vimg.isv{cursor:default}
+.viewer .vimg img[hidden]{display:none}
+.viewer .vimg iframe{display:block;border:0;background:#121313}
+.entry .vid{display:inline-block;margin-top:.6em;opacity:.55;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.entry .vid:hover{opacity:1}
 .viewer .vmeta .n{margin-bottom:.9em}
 .viewer .vmeta button{display:block;opacity:.55}
 .viewer .vmeta button:hover{opacity:1}
@@ -206,7 +211,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
   .d-body{grid-column:2 / -1}
   .row,.entry{grid-template-columns:repeat(3,minmax(0,1fr))}
   .entry .lcol,.entry .rcol,.entry .eimg{grid-column:1 / -1;grid-row:auto;margin-top:1.6em;margin-left:0;padding-right:0}
-  .viewer .vimg{grid-column:1 / -1;height:auto} .viewer .vimg img{height:auto} .viewer .vmeta{grid-column:1 / -1;margin-top:1em}
+  .viewer .vimg{grid-column:1 / -1;height:auto} .viewer .vimg img{height:auto} .viewer .vimg iframe{width:100%;height:auto;aspect-ratio:16/9} .viewer .vmeta{grid-column:1 / -1;margin-top:1em}
   .entry .lcol{margin-top:0}
   .entry .eimg{grid-column:1 / span 1}
   .entry .side-col dd{white-space:normal}
@@ -355,7 +360,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
     }
     // every title on the site, as one kind of item
     var items = [];
-    (S.projects || []).forEach(function(p){ items.push({ kind:'project', id:p.id, title:p.title, artist:p.artist, role:p.role, format:p.format, year:p.year, premiere:p.premiere, link:p.link, img:(p.images || [])[0] || p.image, credits:p.credits, presentations:p.presentations, text:p.text, images:p.images, imageFit:p.imageFit }); });
+    (S.projects || []).forEach(function(p){ items.push({ kind:'project', id:p.id, title:p.title, artist:p.artist, role:p.role, format:p.format, year:p.year, premiere:p.premiere, link:p.link, img:(p.images || [])[0] || p.image, credits:p.credits, presentations:p.presentations, text:p.text, images:p.images, imageFit:p.imageFit, video:p.video }); });
     (S.commercial || []).forEach(function(p){ items.push({ kind:'commercial', title:p.title, client:p.client, brand:p.brand, role:p.role, format:p.format, year:p.year, link:p.link, img:p.image }); });
     (S.releases || []).forEach(function(r){ items.push({ kind:'release', title:r.title, artist:r.artist, role:r.role, format:r.format, label:r.label, year:r.year, img:r.cover, discogs:r.discogs || S.discogs }); });
 
@@ -476,14 +481,16 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
           var big = el('div', 'big' + (it.imageFit === 'contain' ? ' contain' : '')), bi = new Image();
           bi.alt = ''; big.appendChild(bi); ib.appendChild(big);
           if ((it.images || []).length) {
-            var shown = 0;
+            var shown = 0, all = it.images.map(function(x){ return root + x; });
+            if (it.video) all.push('video:' + it.video);   // the video comes after the images in the viewer
             bi.src = root + it.images[0]; big.classList.add('has');
-            big.addEventListener('click', function(){ viewer(e, it.images, shown); });
+            big.addEventListener('click', function(){ viewer(e, all, shown); });
             if (it.images.length > 1) {
               var g = el('div', 'thumbs');
               it.images.forEach(function(src, i){ var b = el('button'); b.type = 'button'; var im = new Image(); im.src = root + src; im.alt = ''; b.appendChild(im); b.addEventListener('click', function(){ bi.src = root + src; shown = i; }); g.appendChild(b); });
               ib.appendChild(g);
             }
+            if (it.video) { var vb2 = el('button', 'vid', 'Video →'); vb2.type = 'button'; vb2.addEventListener('click', function(){ viewer(e, all, all.length - 1); }); ib.appendChild(vb2); }
           } else { bi.remove(); big.classList.add('empty'); }
           ib.dataset.place = 'right';
         }
@@ -520,17 +527,29 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
     // the viewer: one image at a time, as large as the display area allows
     var viewing = null;
     function viewer(entryEl, imgs, i){
-      var v = el('div', 'viewer'), w = el('div', 'vimg'), im = new Image(), m = el('div', 'vmeta'), n = el('p', 'n');
+      var v = el('div', 'viewer'), w = el('div', 'vimg'), im = new Image(), m = el('div', 'vmeta'), n = el('p', 'n'), fr = null;
       im.alt = ''; w.appendChild(im); v.appendChild(w);
       function btn(t, f){ var b = el('button', null, t); b.type = 'button'; b.addEventListener('click', f); m.appendChild(b); }
       m.appendChild(n);
       if (imgs.length > 1) { btn('Previous', function(){ go(-1); }); btn('Next', function(){ go(1); }); }
       btn('Close', unview);
       v.appendChild(m);
-      function show(){ im.src = root + imgs[i]; n.textContent = (i + 1) + ' / ' + imgs.length; }
+      function show(){
+        var x = imgs[i], isV = x.indexOf('video:') === 0;
+        if (fr) { fr.remove(); fr = null; }
+        im.hidden = isV; w.classList.toggle('isv', isV);
+        if (isV) { fr = document.createElement('iframe'); fr.src = x.slice(6); fr.allow = 'autoplay; fullscreen; picture-in-picture'; fr.setAttribute('allowfullscreen', ''); fr.title = 'Video'; w.appendChild(fr); size(); }
+        else im.src = x;
+        n.textContent = (i + 1) + ' / ' + imgs.length + (isV ? ', video' : '');
+      }
+      function size(){   // the video at 16:9, as large as the image area allows
+        if (!fr || narrow.matches) return;
+        var W = w.clientWidth, H = w.clientHeight, vw = Math.min(W, H * 16 / 9);
+        fr.style.width = vw + 'px'; fr.style.height = (vw * 9 / 16) + 'px';
+      }
       function go(d){ i = (i + d + imgs.length) % imgs.length; show(); }
-      w.addEventListener('click', function(){ imgs.length > 1 ? go(1) : unview(); });
-      function fit(){ v.style.height = narrow.matches ? 'auto' : disp.clientHeight + 'px'; }
+      w.addEventListener('click', function(){ if (w.classList.contains('isv')) return; imgs.length > 1 ? go(1) : unview(); });
+      function fit(){ v.style.height = narrow.matches ? 'auto' : disp.clientHeight + 'px'; size(); }
       entryEl.hidden = true; body.appendChild(v); disp.scrollTop = 0; fit(); show();
       viewing = { v: v, e: entryEl, go: go, fit: fit };
     }
