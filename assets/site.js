@@ -168,7 +168,7 @@ const SITE = {
       premiere: "TMP, Porto (PT)",
       link: "",
       id: "mercurio-vermelho",
-      images: ["work/mercurio-vermelho/imgs/01.jpg"],
+      images: ["work/mercurio-vermelho/imgs/01.jpg", "work/mercurio-vermelho/imgs/02.jpg"],   // 02: behind the scenes, the oracle rig
       image: "work/mercurio-vermelho/imgs/01.jpg",
       keywords: "tmp voice"
     },
