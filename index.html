@@ -129,7 +129,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
 .display[hidden]{display:block;visibility:hidden}
 .d-in{position:relative;align-items:start;padding-bottom:24px}
 .pic{grid-column:1;position:sticky;top:0;aspect-ratio:1/1}
-.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}   /* whole image, fitted inside the square: nothing trimmed */
 .pic img[hidden]{display:none}
 .d-body{grid-column:2 / -1}
 .grp-hd{margin:0 0 .9em}
