@@ -168,6 +168,8 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
 .entry .eimg{grid-column:7}   /* the images: the column furthest right, under the email */
 .entry .big{aspect-ratio:3/2}
 .entry .big img{width:100%;height:100%;object-fit:cover;display:block}
+.entry .big.contain{aspect-ratio:auto}   /* posters: the whole image, at its own proportion */
+.entry .big.contain img{height:auto;object-fit:contain}
 .entry .big.empty{box-shadow:inset 0 0 0 1px var(--rule)}
 .entry .thumbs{margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .entry .thumbs button{padding:0;aspect-ratio:1/1;overflow:hidden}
@@ -341,7 +343,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
     }
     // every title on the site, as one kind of item
     var items = [];
-    (S.projects || []).forEach(function(p){ items.push({ kind:'project', id:p.id, title:p.title, artist:p.artist, role:p.role, format:p.format, year:p.year, premiere:p.premiere, link:p.link, img:(p.images || [])[0] || p.image, credits:p.credits, presentations:p.presentations, text:p.text, images:p.images }); });
+    (S.projects || []).forEach(function(p){ items.push({ kind:'project', id:p.id, title:p.title, artist:p.artist, role:p.role, format:p.format, year:p.year, premiere:p.premiere, link:p.link, img:(p.images || [])[0] || p.image, credits:p.credits, presentations:p.presentations, text:p.text, images:p.images, imageFit:p.imageFit }); });
     (S.commercial || []).forEach(function(p){ items.push({ kind:'commercial', title:p.title, client:p.client, brand:p.brand, role:p.role, format:p.format, year:p.year, link:p.link, img:p.image }); });
     (S.releases || []).forEach(function(r){ items.push({ kind:'release', title:r.title, artist:r.artist, role:r.role, format:r.format, label:r.label, year:r.year, img:r.cover, discogs:r.discogs || S.discogs }); });
 
@@ -459,7 +461,7 @@ ul.sq li::before,.views button[aria-pressed=true]::before{content:"";position:ab
         var ib = null;
         if (it.kind === 'project' && it.id && ((it.images || []).length || C.imagePlaceholder)) {
           ib = el('div', 'eimg');
-          var big = el('div', 'big'), bi = new Image();
+          var big = el('div', 'big' + (it.imageFit === 'contain' ? ' contain' : '')), bi = new Image();
           bi.alt = ''; big.appendChild(bi); ib.appendChild(big);
           if ((it.images || []).length) {
             bi.src = root + it.images[0];

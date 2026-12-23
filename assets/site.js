@@ -59,7 +59,8 @@ const SITE = {
         ["Dramaturgical support", "Bibi Dória"],
         ["Production", ["Bactéria Associação Cultural", "parasites projects"]],
         ["Co-production", ["DDD – Festival Dias da Dança", "PACT Zollverein"]],
-        ["Duration", "60 min"]
+        ["Duration", "60 min"],
+        ["Photo", "Dinis Santos"]
       ],
       presentations: [
         ["May 2026", "Radial System, Berlin (DE), premiere"],
@@ -72,7 +73,7 @@ const SITE = {
         "Copper props on stage act as resonating bodies, driven by the sound system. Three dubplates were composed, mixed and mastered for the piece and enter the stage as objects.",
         "The sound is performed live. Material is triggered and moved through the speaker system in response to the performer's movement, so the position and density of the sound follow the choreography as it unfolds."
       ],
-      images: [],                        // e.g. ["work/agora-baixou-o-sol/imgs/01.jpg", "..."]: the first is the main one
+      images: ["work/agora-baixou-o-sol/imgs/01.jpg"],   // the first is the main one; add more and they show as thumbnails
       image: "work/agora-baixou-o-sol/imgs/cover.jpg",
       keywords: "agora solo ddd radial teatro bairro alto"
     },
@@ -97,7 +98,8 @@ const SITE = {
         "RedSkyFalls is Alexandre Estrela's installation for the Portugal Pavilion at the 61st Venice Biennale. It works as a cybernetic system that reacts in real time, through sound and image, to seismic activity around the planet.",
         "Implementation of the multichannel AV systems in the pavilion, during the installation period from April to May 2026."
       ],
-      images: [],
+      images: ["work/redskyfalls/imgs/01.jpg"],
+      imageFit: "contain",               // a poster: shown whole, not cropped to the frame
       image: "work/redskyfalls/imgs/cover.jpg",
       keywords: "red sky falls venice biennale portugal pavilion fondaco marcello"
     },
@@ -123,6 +125,15 @@ const SITE = {
       keywords: "scale travels index ccb rivoli soopa"
     },
     {
+      title: "Waters’ Witness", artist: "Tarek Atoui", role: "Commission", format: "Exhibition", year: "2022",
+      premiere: "Fundação de Serralves, Porto (PT)",
+      link: "",
+      id: "waters-witness",
+      images: ["work/waters-witness/imgs/01.jpg"],
+      image: "work/waters-witness/imgs/01.jpg",
+      keywords: "tarek atoui serralves mariana sardon activation"
+    },
+    {
       title: "Lithium Faust", artist: "Jonathan Saldanha", role: "Sound design", format: "Stage", year: "2021",
       premiere: "",
       link: "",
@@ -139,19 +150,12 @@ const SITE = {
       keywords: "tmp voice"
     },
     {
-      title: "Waters’ Witness", artist: "Tarek Atoui", role: "Commission", format: "Exhibition", year: "2022",
+      title: "Work", artist: "Diogo Tudela ++", role: "Co-author", format: "Sound piece", year: "2023",
       premiere: "Fundação de Serralves, Porto (PT)",
       link: "",
-      id: "waters-witness",
-      images: ["work/waters-witness/imgs/01.jpg"],
-      image: "work/waters-witness/imgs/01.jpg",
-      keywords: "tarek atoui serralves mariana sardon activation"
-    },
-    {
-      title: "Work", artist: "Diogo Tudela ++", role: "Co-author", format: "Sound piece", year: "2023",
-      premiere: "",
-      link: "",
-      image: "",
+      id: "work-diogo-tudela",
+      images: ["work/work/imgs/01.jpg"],
+      image: "work/work/imgs/01.jpg",
       keywords: "serralves"
     },
     {
